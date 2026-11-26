@@ -38,7 +38,7 @@
     body[data-skin="oled"] { background:#000!important; --accent:#fbbf24; --accent-2:#38bdf8; --card-bg:#09090b; --card-border:rgba(255,255,255,0.14); }
     body[data-skin="minimal"] { background:linear-gradient(145deg,#e2e8f0,#f8fafc 50%,#cbd5e1)!important; --text-primary:#0f172a; --text-secondary:#475569; --text-muted:#64748b; --accent:#d97706; --accent-2:#0284c7; --card-bg:rgba(255,255,255,0.78); --card-border:rgba(15,23,42,0.12); --card-highlight:rgba(255,255,255,0.8); }
     body[data-skin="minimal"] #location-input, body[data-skin="minimal"] .tool-btn, body[data-skin="minimal"] .unit-switch, body[data-skin="minimal"] .pin-chip, body[data-skin="minimal"] .skin-select { background:rgba(255,255,255,0.85); color:#0f172a; border-color:rgba(15,23,42,0.14); }
-    body[data-skin="minimal"] .stat-pill, body[data-skin="minimal"] .atmo-item, body[data-skin="minimal"] .hour-chip, body[data-skin="minimal"] .astro-slot, body[data-skin="minimal"] .moon-box, body[data-skin="minimal"] .quake-item, body[data-skin="minimal"] .garden-box, body[data-skin="minimal"] .drone-box, body[data-skin="minimal"] .outfit-pill { background:rgba(15,23,42,0.05); }
+    body[data-skin="minimal"] .stat-pill, body[data-skin="minimal"] .atmo-item, body[data-skin="minimal"] .hour-chip, body[data-skin="minimal"] .astro-slot, body[data-skin="minimal"] .moon-box, body[data-skin="minimal"] .quake-item, body[data-skin="minimal"] .garden-box, body[data-skin="minimal"] .drone-box, body[data-skin="minimal"] .outfit-pill, body[data-skin="minimal"] .craving-box { background:rgba(15,23,42,0.05); }
     body[data-skin="minimal"] footer, body[data-skin="minimal"] .ticker-wrap { background:rgba(255,255,255,0.8); }
 
     #weather-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
@@ -60,15 +60,15 @@
     .app-shell { position:relative; z-index:1; width:100%; max-width:1280px; margin:0 auto; padding:1.1rem 1.25rem 2rem; flex:1; opacity:0; transform:translateY(10px); transition:opacity 0.6s ease,transform 0.6s ease; }
     .app-shell.visible { opacity:1; transform:translateY(0); }
 
-    .top-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem; margin-bottom:0.8rem; }
+    .top-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem; margin-bottom:0.8rem; }
     .brand { display:flex; align-items:center; gap:0.5rem; font-family:var(--font-display); font-size:1.18rem; font-weight:700; }
     .beta-pill { font-size:0.58rem; font-family:var(--font-body); font-weight:700; letter-spacing:0.8px; padding:3px 7px; border-radius:999px; background:linear-gradient(135deg,#f59e0b,#ea580c); color:#0f172a; text-transform:uppercase; }
-    .toolbar-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; flex:1; justify-content:flex-end; }
-    .search-wrapper { position:relative; flex:1; min-width:200px; max-width:270px; }
-    #location-input { width:100%; height:38px; padding:0 66px 0 13px; border-radius:12px; border:1px solid var(--card-border); background:rgba(15,23,42,0.65); backdrop-filter:blur(16px); color:var(--text-primary); font-size:0.86rem; outline:none; }
+    .toolbar-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0.38rem; flex:1; justify-content:flex-end; }
+    .search-wrapper { position:relative; flex:1; min-width:190px; max-width:255px; }
+    #location-input { width:100%; height:38px; padding:0 64px 0 12px; border-radius:12px; border:1px solid var(--card-border); background:rgba(15,23,42,0.65); backdrop-filter:blur(16px); color:var(--text-primary); font-size:0.85rem; outline:none; }
     #location-input:focus { border-color:var(--accent); }
-    .mic-btn,.search-submit-btn { position:absolute; top:50%; transform:translateY(-50%); background:transparent; border:none; color:var(--text-secondary); cursor:pointer; padding:4px; font-size:0.92rem; }
-    .mic-btn { right:32px; }
+    .mic-btn,.search-submit-btn { position:absolute; top:50%; transform:translateY(-50%); background:transparent; border:none; color:var(--text-secondary); cursor:pointer; padding:4px; font-size:0.9rem; }
+    .mic-btn { right:30px; }
     .mic-btn.listening { color:#fb7185; animation:pulseMic 1s infinite; }
     .search-submit-btn { right:6px; }
     @keyframes pulseMic { 0%,100%{transform:translateY(-50%) scale(1);} 50%{transform:translateY(-50%) scale(1.22);} }
@@ -78,7 +78,7 @@
     .suggestion-item { padding:9px 13px; cursor:pointer; display:flex; justify-content:space-between; font-size:0.85rem; border-bottom:1px solid rgba(255,255,255,0.06); }
     .suggestion-item:hover { background:rgba(245,158,11,0.16); }
 
-    .tool-btn,.skin-select { height:38px; padding:0 9px; border-radius:11px; border:1px solid var(--card-border); background:rgba(15,23,42,0.65); backdrop-filter:blur(16px); color:var(--text-primary); font-family:var(--font-body); font-weight:600; font-size:0.77rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.2s; white-space:nowrap; outline:none; }
+    .tool-btn,.skin-select { height:38px; padding:0 9px; border-radius:11px; border:1px solid var(--card-border); background:rgba(15,23,42,0.65); backdrop-filter:blur(16px); color:var(--text-primary); font-family:var(--font-body); font-weight:600; font-size:0.76rem; cursor:pointer; display:inline-flex; align-items:center; gap:4px; transition:all 0.2s; white-space:nowrap; outline:none; }
     .tool-btn:hover,.skin-select:hover { border-color:var(--accent); transform:translateY(-1px); }
     .tool-btn.active { border-color:var(--accent); background:rgba(245,158,11,0.22); color:#fde68a; }
     .skin-select option { background:#0f172a; color:#f8fafc; }
@@ -138,22 +138,47 @@
     .span-half { grid-column:span 6; }
     .span-full { grid-column:span 12; }
 
-    /* New Feature Styles: Drone, Weather Twin, Outfit & SPF Timer */
+    /* StandBy / Desk Clock Fullscreen Mode */
+    #desk-mode {
+      position:fixed; inset:0; z-index:5000; background:radial-gradient(circle at center,#0f172a 0%,#020617 85%);
+      display:none; flex-direction:column; align-items:center; justify-content:center; padding:2rem; text-align:center; color:#f8fafc;
+    }
+    #desk-mode.open { display:flex; }
+    .desk-clock { font-family:var(--font-display); font-size:clamp(4.2rem,14vw,9.5rem); font-weight:700; line-height:1; letter-spacing:-3px; background:linear-gradient(180deg,#f8fafc,#94a3b8); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .desk-date { font-size:clamp(1rem,2.4vw,1.5rem); color:#94a3b8; margin-top:0.5rem; }
+    .desk-weather { display:flex; align-items:center; gap:1.25rem; margin-top:2rem; padding:1.2rem 2.2rem; border-radius:28px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); }
+    .desk-temp { font-family:var(--font-display); font-size:clamp(2.5rem,6vw,4.2rem); font-weight:700; color:#fbbf24; }
+    .desk-controls { position:absolute; top:1.5rem; right:1.5rem; display:flex; gap:0.6rem; }
+
+    /* Cravings Card & Mini-Game */
+    .craving-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.65rem; }
+    .craving-box { background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.25); padding:11px 12px; border-radius:14px; }
+    .craving-box small { display:block; font-size:0.69rem; color:var(--text-secondary); margin-bottom:4px; }
+    .craving-box strong { font-size:0.9rem; color:var(--text-primary); }
+
+    .game-clues { display:grid; grid-template-columns:repeat(2,1fr); gap:0.6rem; margin:1rem 0; }
+    .game-clue { background:rgba(255,255,255,0.05); padding:10px 12px; border-radius:12px; text-align:center; }
+    .game-clue small { display:block; font-size:0.72rem; color:#94a3b8; }
+    .game-clue strong { font-family:var(--font-display); font-size:1.1rem; color:#fbbf24; }
+    .game-options { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
+    .game-opt-btn { padding:12px; border-radius:13px; border:1px solid rgba(255,255,255,0.15); background:rgba(30,41,59,0.75); color:#f8fafc; font-weight:600; font-size:0.9rem; cursor:pointer; transition:all 0.2s; }
+    .game-opt-btn:hover:not(:disabled) { border-color:#f59e0b; background:rgba(245,158,11,0.18); }
+    .game-opt-btn.correct { background:rgba(34,197,94,0.28)!important; border-color:#22c55e!important; color:#86efac!important; }
+    .game-opt-btn.wrong { background:rgba(225,29,72,0.28)!important; border-color:#fb7185!important; color:#fecdd3!important; }
+
+    /* Drone, Twin, Outfit */
     .drone-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.6rem; }
     .drone-box { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); padding:9px 11px; border-radius:12px; }
     .drone-box small { display:block; font-size:0.69rem; color:var(--text-secondary); margin-bottom:2px; }
     .drone-box strong { font-family:var(--font-display); font-size:0.98rem; }
-
     .twin-banner { display:flex; align-items:center; justify-content:space-between; gap:0.8rem; padding:12px 14px; border-radius:14px; background:linear-gradient(135deg,rgba(168,85,247,0.16),rgba(56,189,248,0.14)); border:1px solid rgba(168,85,247,0.35); margin-bottom:0.8rem; }
     .twin-jump-btn { padding:6px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(15,23,42,0.7); color:#f8fafc; font-size:0.76rem; font-weight:600; cursor:pointer; white-space:nowrap; }
-    .twin-jump-btn:hover { border-color:var(--accent); color:var(--accent); }
-
     .outfit-tags { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.85rem; }
     .outfit-pill { padding:6px 11px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); font-size:0.8rem; font-weight:500; }
     .spf-bar { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; padding:9px 12px; border-radius:12px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); font-size:0.8rem; }
-    .spf-btn { padding:5px 11px; border-radius:9px; border:none; background:var(--accent); color:#0f172a; font-weight:700; font-size:0.76rem; cursor:pointer; white-space:nowrap; }
+    .spf-btn { padding:5px 11px; border-radius:9px; border:none; background:var(--accent); color:#0f172a; font-weight:700; font-size:0.76rem; cursor:pointer; }
 
-    /* Existing Card Styles */
+    /* Hero, Charts, Map, Globe, Widgets */
     .hero-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.7rem; }
     .hero-city { font-family:var(--font-display); font-size:1.5rem; font-weight:700; line-height:1.2; }
     .hero-clock { font-size:0.82rem; color:var(--text-secondary); margin-top:4px; }
@@ -168,11 +193,9 @@
     .hero-pills { display:flex; flex-wrap:wrap; gap:0.42rem; margin-top:0.85rem; padding-top:0.8rem; border-top:1px solid rgba(255,255,255,0.08); }
     .stat-pill { font-size:0.78rem; padding:5px 9px; border-radius:9px; background:rgba(255,255,255,0.06); }
     .stat-pill span { color:var(--text-secondary); margin-right:4px; }
-
     .chart-container { position:relative; flex:1; min-height:225px; width:100%; }
     .chart-legend { display:flex; gap:1rem; font-size:0.73rem; color:var(--text-secondary); text-transform:none; letter-spacing:0; }
     .legend-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; }
-
     .hourly-track { display:flex; gap:0.55rem; overflow-x:auto; padding-bottom:7px; scroll-snap-type:x mandatory; }
     .hourly-track::-webkit-scrollbar { height:6px; }
     .hourly-track::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.2); border-radius:6px; }
@@ -186,7 +209,6 @@
     .drawer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:0.55rem; }
     .drawer-metric { background:rgba(255,255,255,0.04); padding:8px 10px; border-radius:var(--radius-sm); }
     .drawer-metric small { display:block; font-size:0.69rem; color:var(--text-secondary); }
-
     .map-style-tabs { display:flex; gap:0.32rem; flex-wrap:wrap; position:relative; z-index:20; }
     .style-tab { border:1px solid var(--card-border); background:rgba(255,255,255,0.06); color:var(--text-secondary); padding:4px 9px; border-radius:999px; font-size:0.71rem; font-weight:600; cursor:pointer; text-transform:none; }
     .style-tab.active { background:rgba(245,158,11,0.25); border-color:var(--accent); color:var(--accent); }
@@ -196,23 +218,19 @@
     .radar-play-btn { padding:5px 12px; border-radius:9px; border:1px solid rgba(245,158,11,0.45); background:rgba(245,158,11,0.16); color:var(--accent); font-size:0.78rem; font-weight:700; cursor:pointer; }
     .radar-slider { flex:1; accent-color:var(--accent); cursor:pointer; }
     .radar-time-label { font-size:0.76rem; color:var(--text-secondary); min-width:80px; text-align:right; font-weight:600; }
-
     .globe-stage { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; min-height:285px; }
     #globe-canvas { width:260px; height:260px; cursor:grab; touch-action:none; }
     .globe-meta { display:flex; justify-content:space-between; width:100%; font-size:0.73rem; color:var(--text-secondary); margin-top:0.4rem; padding-top:0.55rem; border-top:1px solid rgba(255,255,255,0.07); }
-
     .iss-grid,.garden-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.6rem; }
     .iss-box { background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); padding:9px 11px; border-radius:12px; }
     .iss-box small,.garden-box small { display:block; font-size:0.69rem; color:var(--text-secondary); margin-bottom:2px; }
     .iss-box strong { font-family:var(--font-display); font-size:1.02rem; color:var(--accent-2); }
     .garden-box { background:rgba(34,197,94,0.09); border:1px solid rgba(34,197,94,0.28); padding:9px 11px; border-radius:12px; }
     .garden-box strong { font-family:var(--font-display); font-size:1.02rem; color:#4ade80; }
-
     .quake-list { display:flex; flex-direction:column; gap:0.5rem; max-height:165px; overflow-y:auto; }
     .quake-item { display:flex; align-items:center; justify-content:space-between; gap:0.7rem; padding:8px 10px; border-radius:11px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); }
     .quake-mag { min-width:44px; text-align:center; padding:3px 6px; border-radius:8px; font-family:var(--font-display); font-weight:700; font-size:0.82rem; background:rgba(251,113,133,0.2); color:#fb7185; border:1px solid rgba(251,113,133,0.4); }
     .quake-mag.mild { background:rgba(245,158,11,0.2); color:#fbbf24; border-color:rgba(245,158,11,0.4); }
-
     .daily-list { display:flex; flex-direction:column; gap:0.38rem; }
     .day-row { display:grid; grid-template-columns:72px 30px 44px 1fr 70px; align-items:center; gap:0.5rem; padding:8px 10px; border-radius:12px; cursor:pointer; }
     .day-row:hover { background:rgba(255,255,255,0.06); }
@@ -223,7 +241,6 @@
     .temp-bar-fill { position:absolute; top:0; bottom:0; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#f59e0b); }
     .day-temps { text-align:right; font-size:0.84rem; font-weight:600; }
     .day-temps .low { color:var(--text-secondary); font-weight:500; margin-right:4px; }
-
     .mini-card { padding:1.1rem; display:flex; flex-direction:column; justify-content:space-between; }
     .big-metric { font-family:var(--font-display); font-size:1.75rem; font-weight:700; line-height:1.15; }
     .metric-sub { font-size:0.77rem; color:var(--text-secondary); margin-top:3px; }
@@ -238,27 +255,22 @@
     .atmo-item { background:rgba(255,255,255,0.04); padding:7px 9px; border-radius:10px; }
     .atmo-item small { display:block; font-size:0.68rem; color:var(--text-secondary); }
     .atmo-item strong { font-size:0.86rem; }
-
     .pollutant-layout { display:grid; grid-template-columns:140px 1fr; gap:1rem; align-items:center; }
     .donut-wrap { position:relative; width:135px; height:135px; margin:0 auto; }
     .pollutant-list { display:grid; grid-template-columns:1fr 1fr; gap:0.48rem; }
     .pol-item { background:rgba(255,255,255,0.04); padding:7px 9px; border-radius:10px; }
     .pol-item small { display:block; font-size:0.69rem; color:var(--text-secondary); }
-
     .solar-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-top:0.35rem; }
     .solar-box { background:rgba(245,158,11,0.09); border:1px solid rgba(245,158,11,0.28); padding:11px 13px; border-radius:13px; }
     .solar-box small { display:block; font-size:0.71rem; color:var(--text-secondary); margin-bottom:3px; }
     .solar-box strong { font-family:var(--font-display); font-size:1.45rem; color:var(--accent); }
-
     .marine-banner { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:0.75rem; background:linear-gradient(135deg,rgba(14,165,233,0.14),rgba(30,58,138,0.22)); border:1px solid rgba(56,189,248,0.35); border-radius:15px; padding:0.95rem; }
     .marine-stat small { display:block; font-size:0.71rem; color:var(--text-secondary); }
     .marine-stat strong { font-family:var(--font-display); font-size:1.18rem; color:var(--accent-2); }
-
     .stripes-bar { display:flex; height:52px; border-radius:13px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); margin:0.4rem 0; }
     .stripe-col { flex:1; transition:transform 0.15s; }
     .stripe-col:hover { transform:scaleY(1.08); }
     .stripes-axis { display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-secondary); }
-
     .astro-grid { display:grid; grid-template-columns:110px 1fr; gap:0.9rem; align-items:center; }
     .moon-box { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0.75rem 0.5rem; border-radius:var(--radius-md); background:rgba(255,255,255,0.04); }
     .moon-svg { width:56px; height:56px; margin-bottom:0.35rem; }
@@ -282,7 +294,6 @@
     .pack-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:11px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); cursor:pointer; font-size:0.86rem; }
     .pack-item input { accent-color:#f59e0b; width:16px; height:16px; }
     .pack-item.done { opacity:0.55; text-decoration:line-through; }
-
     .embed-code-box { width:100%; min-height:100px; background:#020617; color:#7dd3fc; border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:11px; font-family:monospace; font-size:0.77rem; margin-bottom:0.8rem; }
     .route-timeline { display:flex; flex-direction:column; gap:0.7rem; position:relative; padding-left:1.3rem; margin-top:0.9rem; }
     .route-timeline::before { content:''; position:absolute; left:6px; top:10px; bottom:10px; width:2px; background:linear-gradient(180deg,#f59e0b,#38bdf8); }
@@ -321,13 +332,14 @@
       .search-wrapper { max-width:100%; width:100%; flex-basis:100%; }
       .hero-temp { font-size:3.2rem; }
       .hero-svg-wrap { width:80px; height:80px; }
-      .span-widgets,.astro-grid,.compare-grid,.pollutant-layout,.solar-grid { grid-template-columns:1fr; }
+      .span-widgets,.astro-grid,.compare-grid,.pollutant-layout,.solar-grid,.craving-grid,.game-options { grid-template-columns:1fr; }
       .day-row { grid-template-columns:56px 26px 38px 1fr 62px; padding:7px 5px; font-size:0.8rem; }
     }
   </style>
 </head>
 <body data-skin="dynamic">
   <canvas id="weather-canvas"></canvas>
+  <audio id="lofi-radio-audio" preload="none" src="https://ice2.somafm.com/groovesalad-128-mp3"></audio>
 
   <div id="splash-screen">
     <div class="splash-logo" id="splash-svg"></div>
@@ -335,11 +347,27 @@
     <div class="splash-spinner"></div>
   </div>
 
-  <!-- Live Scrolling India & World Weather Ticker -->
-  <div class="ticker-wrap">
-    <div class="ticker-track" id="ticker-track">
-      <span class="ticker-item">🌍 Loading live India & World weather ticker...</span>
+  <!-- Fullscreen StandBy / Desk Clock Mode -->
+  <div id="desk-mode">
+    <div class="desk-controls">
+      <button type="button" class="tool-btn" id="desk-lofi-btn" style="color:#f8fafc;">📻 Lo-Fi</button>
+      <button type="button" class="primary-btn" id="desk-exit-btn">✕ Exit Desk Mode</button>
     </div>
+    <div class="desk-clock" id="desk-clock">00:00</div>
+    <div class="desk-date" id="desk-date"></div>
+    <div class="desk-weather">
+      <div id="desk-svg" style="width:76px;height:76px;"></div>
+      <div style="text-align:left;">
+        <div class="desk-temp" id="desk-temp">--°</div>
+        <div id="desk-city" style="font-size:1.1rem;font-weight:600;"></div>
+        <div id="desk-cond" style="font-size:0.9rem;color:#94a3b8;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Scrolling India & World Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-track" id="ticker-track"><span class="ticker-item">🌍 Loading live India & World weather ticker...</span></div>
   </div>
 
   <div class="app-shell" id="app-shell">
@@ -357,16 +385,18 @@
           </button>
           <div class="suggestions-box" id="suggestions-box"></div>
         </div>
+        <button type="button" class="tool-btn" id="desk-btn" title="Fullscreen StandBy Desk Clock">📺 Desk</button>
+        <button type="button" class="tool-btn" id="game-btn" title="Guess the City Mini-Game">🎮 Game</button>
+        <button type="button" class="tool-btn" id="lofi-btn" title="24/7 Chill Radio / Lo-Fi Synth">📻 Lo-Fi</button>
         <button type="button" class="tool-btn" id="speak-btn" title="Spoken Briefing">🗣️</button>
         <button type="button" class="tool-btn" id="gps-btn" title="GPS">📍</button>
-        <button type="button" class="tool-btn" id="lofi-btn" title="Weather-Reactive Lo-Fi Music">🎹 Lo-Fi</button>
         <button type="button" class="tool-btn" id="alert-btn" title="Rain Alerts">🔔</button>
         <button type="button" class="tool-btn" id="layout-btn" title="Customize Bento Grid">🧩</button>
-        <button type="button" class="tool-btn" id="pack-btn" title="Auto Trip Packing List">🎒 Pack</button>
-        <button type="button" class="tool-btn" id="route-btn">🚗</button>
-        <button type="button" class="tool-btn" id="compare-btn">⚖️</button>
-        <button type="button" class="tool-btn" id="share-btn">📸</button>
-        <button type="button" class="tool-btn" id="embed-btn">&lt;/&gt;</button>
+        <button type="button" class="tool-btn" id="pack-btn" title="Trip Packing List">🎒</button>
+        <button type="button" class="tool-btn" id="route-btn" title="Road Trip">🚗</button>
+        <button type="button" class="tool-btn" id="compare-btn" title="Compare Cities">⚖️</button>
+        <button type="button" class="tool-btn" id="share-btn" title="Share Poster">📸</button>
+        <button type="button" class="tool-btn" id="embed-btn" title="Embed Code">&lt;/&gt;</button>
         <button type="button" class="tool-btn" id="lang-btn">🌐 EN</button>
         <select class="skin-select" id="skin-select" title="Theme Studio">
           <option value="dynamic">🎨 Sky</option>
@@ -399,7 +429,21 @@
   <div id="ip-location">Detecting IPv4 & location...</div>
   <footer>🌍 Hosted by <strong>Pradeepkumar G</strong></footer>
 
-  <!-- Modals -->
+  <!-- Guess the Weather Mini-Game Modal -->
+  <div id="game-modal" class="overlay-modal hidden">
+    <div class="modal-panel" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>🎮 Guess the City Weather</h3>
+        <button type="button" class="close-x" data-close="game-modal">&times;</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:#94a3b8;margin-bottom:0.5rem;">
+        <span>🔥 Streak: <strong id="game-streak" style="color:#fbbf24;">0</strong></span>
+        <span>🏆 Best: <strong id="game-best" style="color:#4ade80;">0</strong></span>
+      </div>
+      <div id="game-stage" style="font-size:0.88rem;color:#94a3b8;">Loading live mystery city...</div>
+    </div>
+  </div>
+
   <div id="pack-modal" class="overlay-modal hidden">
     <div class="modal-panel">
       <div class="modal-header"><h3>🎒 Smart Trip Packing Checklist</h3><button type="button" class="close-x" data-close="pack-modal">&times;</button></div>
@@ -408,7 +452,7 @@
         <select class="modal-input" id="pack-days" style="max-width:120px;"><option value="2">2 Days</option><option value="3" selected>3 Days</option><option value="5">5 Days</option><option value="7">7 Days</option></select>
         <button type="button" class="primary-btn" id="pack-go-btn">Generate</button>
       </div>
-      <div id="pack-results" style="font-size:0.86rem;color:#94a3b8;">Enter destination & trip duration to generate a weather-smart packing checklist.</div>
+      <div id="pack-results" style="font-size:0.86rem;color:#94a3b8;">Enter destination & duration to generate a weather-smart packing checklist.</div>
     </div>
   </div>
 
@@ -462,9 +506,9 @@
     const haptic = (p = 12) => { try { navigator.vibrate?.(p); } catch {} };
 
     const I18N = {
-      en: { brand:'Weather Forecast', tmTitle:'⏳ 24-Hour Time Machine', tmLive:'LIVE NOW', chartTitle:'24-Hour Temp & Rain', hourlyTitle:'Hourly Breakdown', radarTitle:'Live Rain Radar + Seismic Map', globeTitle:'3D Earth Globe + Live ISS', droneTitle:'🚁 Drone & Creator Flying Index', twinTitle:'🌍 Weather Twin & Outfit Guide', issTitle:'🛰️ Live ISS Space Station', quakeTitle:'🌋 Nearby Earthquakes (USGS)', gardenTitle:'🌱 Smart Garden & Soil Care', dailyTitle:'7-Day Forecast', aqiTitle:'Air Quality (US AQI)', windTitle:'Wind Compass', sunTitle:'Sun Trajectory', atmoTitle:'Atmosphere', polTitle:'Pollutant Breakdown', solarTitle:'Rooftop Solar Estimator', marineTitle:'Coastal Marine & Beach Safety', stripesTitle:'25-Year Warming Stripes', astroTitle:'Astronomy & Golden Hour' },
-      ta: { brand:'வானிலை அறிக்கை', tmTitle:'⏳ 24-மணி நேர வானிலை', tmLive:'நேரலை', chartTitle:'24-மணி வெப்பநிலை & மழை', hourlyTitle:'மணிநேர விவரம்', radarTitle:'மழை ரேடார் & நிலநடுக்கம்', globeTitle:'3D பூமி + ISS செயற்கைக்கோள்', droneTitle:'🚁 ட்ரோன் பறக்கும் பாதுகாப்பு', twinTitle:'🌍 வானிலை இரட்டை & உடை வழிகாட்டி', issTitle:'🛰️ விண்வெளி நிலையம் (ISS)', quakeTitle:'🌋 அருகிலுள்ள நிலநடுக்கம்', gardenTitle:'🌱 தோட்டம் & மண் ஈரப்பதம்', dailyTitle:'7-நாள் முன்னறிவிப்பு', aqiTitle:'காற்று தரம்', windTitle:'காற்று திசை', sunTitle:'சூரிய பாதை', atmoTitle:'வளிமண்டலம்', polTitle:'காற்று மாசு விவரம்', solarTitle:'சோலார் கணிப்பான்', marineTitle:'கடற்கரை பாதுகாப்பு', stripesTitle:'25-ஆண்டு காலநிலை மாற்றம்', astroTitle:'வானியல் & கோல்டன் ஹவர்' },
-      th: { brand:'Vaanilai Pro', tmTitle:'⏳ 24-Hr Time Machine', tmLive:'LIVE Ipo', chartTitle:'24-Hr Temp & Mazhai', hourlyTitle:'Mani Nera Details', radarTitle:'Mazhai Radar + Quake Map', globeTitle:'3D Globe + Live ISS', droneTitle:'🚁 Drone Flying Safety', twinTitle:'🌍 Weather Twin & Dress Guide', issTitle:'🛰️ Live ISS Space Tracker', quakeTitle:'🌋 Pakkathu Earthquakes', gardenTitle:'🌱 Garden & Chedi Care', dailyTitle:'7-Naal Vaanilai', aqiTitle:'Kaatru Tharam', windTitle:'Kaatru Compass', sunTitle:'Suriyan Pathai', atmoTitle:'Atmosphere', polTitle:'Dust & Pollution Chart', solarTitle:'Veetu Solar Estimator', marineTitle:'Beach & Alai Safety', stripesTitle:'25-Varusha Warming Stripes', astroTitle:'Moon & Golden Hour' }
+      en: { brand:'Weather Forecast', tmTitle:'⏳ 24-Hour Time Machine', tmLive:'LIVE NOW', chartTitle:'24-Hour Temp & Rain', hourlyTitle:'Hourly Breakdown', radarTitle:'Live Rain Radar + Seismic Map', globeTitle:'3D Earth Globe + Live ISS', cravingsTitle:'☕ Weather Cravings & Desi Mood', droneTitle:'🚁 Drone & Creator Flying Index', twinTitle:'🌍 Weather Twin & Outfit Guide', issTitle:'🛰️ Live ISS Space Station', quakeTitle:'🌋 Nearby Earthquakes (USGS)', gardenTitle:'🌱 Smart Garden & Soil Care', dailyTitle:'7-Day Forecast', aqiTitle:'Air Quality (US AQI)', windTitle:'Wind Compass', sunTitle:'Sun Trajectory', atmoTitle:'Atmosphere', polTitle:'Pollutant Breakdown', solarTitle:'Rooftop Solar Estimator', marineTitle:'Coastal Marine & Beach Safety', stripesTitle:'25-Year Warming Stripes', astroTitle:'Astronomy & Golden Hour' },
+      ta: { brand:'வானிலை அறிக்கை', tmTitle:'⏳ 24-மணி நேர வானிலை', tmLive:'நேரலை', chartTitle:'24-மணி வெப்பநிலை & மழை', hourlyTitle:'மணிநேர விவரம்', radarTitle:'மழை ரேடார் & நிலநடுக்கம்', globeTitle:'3D பூமி + ISS செயற்கைக்கோள்', cravingsTitle:'☕ வானிலைக்கு ஏற்ற உணவு & பானம்', droneTitle:'🚁 ட்ரோன் பறக்கும் பாதுகாப்பு', twinTitle:'🌍 வானிலை இரட்டை & உடை வழிகாட்டி', issTitle:'🛰️ விண்வெளி நிலையம் (ISS)', quakeTitle:'🌋 அருகிலுள்ள நிலநடுக்கம்', gardenTitle:'🌱 தோட்டம் & மண் ஈரப்பதம்', dailyTitle:'7-நாள் முன்னறிவிப்பு', aqiTitle:'காற்று தரம்', windTitle:'காற்று திசை', sunTitle:'சூரிய பாதை', atmoTitle:'வளிமண்டலம்', polTitle:'காற்று மாசு விவரம்', solarTitle:'சோலார் கணிப்பான்', marineTitle:'கடற்கரை பாதுகாப்பு', stripesTitle:'25-ஆண்டு காலநிலை மாற்றம்', astroTitle:'வானியல் & கோல்டன் ஹவர்' },
+      th: { brand:'Vaanilai Pro', tmTitle:'⏳ 24-Hr Time Machine', tmLive:'LIVE Ipo', chartTitle:'24-Hr Temp & Mazhai', hourlyTitle:'Mani Nera Details', radarTitle:'Mazhai Radar + Quake Map', globeTitle:'3D Globe + Live ISS', cravingsTitle:'☕ Inaiku Weather Cravings & Mood', droneTitle:'🚁 Drone Flying Safety', twinTitle:'🌍 Weather Twin & Dress Guide', issTitle:'🛰️ Live ISS Space Tracker', quakeTitle:'🌋 Pakkathu Earthquakes', gardenTitle:'🌱 Garden & Chedi Care', dailyTitle:'7-Naal Vaanilai', aqiTitle:'Kaatru Tharam', windTitle:'Kaatru Compass', sunTitle:'Suriyan Pathai', atmoTitle:'Atmosphere', polTitle:'Dust & Pollution Chart', solarTitle:'Veetu Solar Estimator', marineTitle:'Beach & Alai Safety', stripesTitle:'25-Varusha Warming Stripes', astroTitle:'Moon & Golden Hour' }
     };
     const t = (k) => I18N[state.lang]?.[k] || I18N.en[k] || k;
 
@@ -472,6 +516,8 @@
       isCelsius:true, lang:'en', solarKW:3, rainAlerts:false, editMode:false,
       weather:null, aqi:null, marine:null, lastYearTemp:null, iss:null, issTimer:null, quakes:[],
       spfTimerId:null, spfSecondsLeft:0,
+      gameStreak:parseInt(localStorage.getItem('weather_game_streak')||'0',10),
+      gameBest:parseInt(localStorage.getItem('weather_game_best')||'0',10),
       location:{ name:'Coimbatore', country:'India', latitude:11.0168, longitude:76.9558, timezone:'Asia/Kolkata' },
       clockInterval:null, tempChart:null, polChart:null, radarMap:null, baseLayer:null, mapStyle:'voyager',
       radarLayers:[], radarFrames:[], radarIdx:0, radarTimer:null, radarPlaying:false,
@@ -487,6 +533,7 @@
       input:document.getElementById('location-input'), micBtn:document.getElementById('mic-btn'),
       speakBtn:document.getElementById('speak-btn'), searchBtn:document.getElementById('search-btn'),
       suggestions:document.getElementById('suggestions-box'), gpsBtn:document.getElementById('gps-btn'),
+      deskBtn:document.getElementById('desk-btn'), gameBtn:document.getElementById('game-btn'),
       lofiBtn:document.getElementById('lofi-btn'), alertBtn:document.getElementById('alert-btn'),
       layoutBtn:document.getElementById('layout-btn'), layoutBanner:document.getElementById('layout-edit-banner'),
       packBtn:document.getElementById('pack-btn'), routeBtn:document.getElementById('route-btn'),
@@ -513,123 +560,180 @@
     const haversineKm = (a1,o1,a2,o2) => { const R=6371,dA=(a2-a1)*Math.PI/180,dO=(o2-o1)*Math.PI/180,x=Math.sin(dA/2)**2+Math.cos(a1*Math.PI/180)*Math.cos(a2*Math.PI/180)*Math.sin(dO/2)**2; return Math.round(R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))); };
     const timeAgo = (ms) => { const h=Math.round((Date.now()-ms)/3600000); return h<1?'Just now':h<24?`${h}h ago`:`${Math.round(h/24)}d ago`; };
 
-    // ================= DRONE FLYING INDEX, WEATHER TWIN & OUTFIT ENGINE =================
+    // ================= 24/7 LIVE CHILL RADIO + GENERATIVE LO-FI SYNTH =================
+    const lofiStudio = (() => {
+      const radioEl = document.getElementById('lofi-radio-audio');
+      let audioMode = 0; // 0 = OFF, 1 = 24/7 Live Radio (SomaFM Groove Salad), 2 = Ambient Synth
+      let ctx=null, master=null, noiseNode=null, weatherMode='stars';
+
+      function stopSynth() {
+        if (noiseNode) { try{noiseNode.stop();noiseNode.disconnect();}catch{} noiseNode=null; }
+      }
+      function startSynth(m) {
+        if (!ctx) { ctx=new(window.AudioContext||window.webkitAudioContext)(); master=ctx.createGain(); master.gain.value=0.35; master.connect(ctx.destination); }
+        if (ctx.state==='suspended') ctx.resume();
+        stopSynth();
+        const len=ctx.sampleRate*3, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+        let b0=0,b1=0,b2=0; for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=0.997*b0+w*0.029;b1=0.985*b1+w*0.032;b2=0.95*b2+w*0.048;d[i]=(b0+b1+b2+w*0.1)*0.55;}
+        const src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
+        src.buffer=buf; src.loop=true; f.type=(m==='rain'||m==='thunder')?'bandpass':'lowpass'; f.frequency.value=(m==='rain'||m==='thunder')?1050:320; g.gain.value=(m==='rain'||m==='thunder')?0.35:0.18;
+        src.connect(f).connect(g).connect(master); src.start(); noiseNode=src;
+      }
+
+      function updateButtons() {
+        const lbl = audioMode===1 ? '📻 24/7 Radio' : audioMode===2 ? '🌧️ Ambient' : '📻 Lo-Fi';
+        els.lofiBtn.textContent = lbl;
+        els.lofiBtn.classList.toggle('active', audioMode !== 0);
+        const deskBtn = document.getElementById('desk-lofi-btn');
+        if (deskBtn) deskBtn.textContent = lbl;
+      }
+
+      return {
+        toggle() {
+          haptic(15);
+          audioMode = (audioMode + 1) % 3;
+          if (audioMode === 1) {
+            stopSynth();
+            radioEl.volume = 0.65;
+            radioEl.play().catch(() => { audioMode = 2; startSynth(weatherMode); updateButtons(); });
+          } else if (audioMode === 2) {
+            radioEl.pause();
+            startSynth(weatherMode);
+          } else {
+            radioEl.pause();
+            stopSynth();
+          }
+          updateButtons();
+        },
+        setMode(m) { weatherMode = m; if (audioMode === 2) startSynth(m); }
+      };
+    })();
+
+    // ================= 1. FULLSCREEN STANDBY / DESK CLOCK MODE =================
+    function openDeskMode() {
+      haptic(15);
+      const dm = document.getElementById('desk-mode');
+      dm.classList.add('open');
+      if (state.weather) {
+        const { current } = state.weather, u = state.isCelsius?'C':'F';
+        document.getElementById('desk-svg').innerHTML = getAnimatedSVG(current.weather_code, current.is_day??1);
+        document.getElementById('desk-temp').textContent = `${convertTemp(current.temperature_2m)}°${u}`;
+        document.getElementById('desk-city').textContent = `${state.location.name}${state.location.country?', '+state.location.country:''}`;
+        document.getElementById('desk-cond').textContent = getWeatherDesc(current.weather_code);
+      }
+      try { document.documentElement.requestFullscreen?.(); } catch {}
+    }
+    function closeDeskMode() {
+      document.getElementById('desk-mode').classList.remove('open');
+      try { if (document.fullscreenElement) document.exitFullscreen?.(); } catch {}
+    }
+
+    // ================= 3. DESI WEATHER CRAVINGS & MOOD RECOMMENDER =================
+    function getDesiCravings(tempC, code, isDay) {
+      const isRain = [51,53,55,61,63,65,80,81,82,95,96,99].includes(code);
+      if (isRain) return { food:'🧅 Hot Onion Bajji & Samosa', drink:'☕ Masala Chai / Filter Coffee', mood:'🎵 Ilaiyaraaja Rain Playlist + Window Seat' };
+      if (tempC >= 34) return { food:'🍉 Chilled Watermelon & Curd Rice', drink:'🥥 Elaneer / Jigarthanda / Moru', mood:'❄️ AC / Fan Max + Stay Hydrated' };
+      if (tempC <= 16) return { food:'🍜 Hot Masala Maggi & Pepper Soup', drink:'🍵 Ginger Honey Tea / Hot Cocoa', mood:'🧣 Cozy Hoodie + Warm Blanket' };
+      if (!isDay) return { food:'🥙 Crisp Dosa & Chutney', drink:'🥛 Warm Badam Milk', mood:'🌙 Terrace Breeze & Stargazing' };
+      return { food:'🍽️ South Indian Meals / Light Salad', drink:'🍋 Fresh Lime Soda', mood:'😎 Pleasant Outdoor Vibe' };
+    }
+
+    // ================= 4. DAILY "GUESS THE CITY" WEATHER MINI-GAME =================
+    const GAME_CITIES = [
+      { n:'Reykjavik', c:'Iceland', lat:64.14, lon:-21.94 }, { n:'Dubai', c:'UAE', lat:25.20, lon:55.27 },
+      { n:'Tokyo', c:'Japan', lat:35.67, lon:139.65 }, { n:'London', c:'UK', lat:51.50, lon:-0.12 },
+      { n:'Cairo', c:'Egypt', lat:30.04, lon:31.23 }, { n:'Sydney', c:'Australia', lat:-33.86, lon:151.20 },
+      { n:'Ooty', c:'India', lat:11.41, lon:76.69 }, { n:'Singapore', c:'Singapore', lat:1.35, lon:103.81 },
+      { n:'Moscow', c:'Russia', lat:55.75, lon:37.61 }, { n:'New York', c:'USA', lat:40.71, lon:-74.00 },
+      { n:'Rio de Janeiro', c:'Brazil', lat:-22.90, lon:-43.17 }, { n:'Chennai', c:'India', lat:13.08, lon:80.27 }
+    ];
+    async function startNewGameRound() {
+      document.getElementById('game-streak').textContent = state.gameStreak;
+      document.getElementById('game-best').textContent = state.gameBest;
+      const stage = document.getElementById('game-stage');
+      stage.textContent = 'Fetching live clues for a mystery city...';
+      const shuffled = [...GAME_CITIES].sort(() => Math.random() - 0.5);
+      const options = shuffled.slice(0, 4);
+      const target = options[Math.floor(Math.random() * 4)];
+      try {
+        const w = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${target.lat}&longitude=${target.lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`)).json();
+        const cur = w.current;
+        const localT = new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', hour12:true, timeZone:w.timezone });
+        stage.innerHTML = `
+          <div style="text-align:center;color:#f8fafc;font-weight:600;">Which city has this exact live weather right now?</div>
+          <div class="game-clues">
+            <div class="game-clue"><small>Temperature</small><strong>${fmtTemp(cur.temperature_2m)}</strong></div>
+            <div class="game-clue"><small>Condition</small><strong>${getWeatherDesc(cur.weather_code)}</strong></div>
+            <div class="game-clue"><small>Humidity / Wind</small><strong>${Math.round(cur.relative_humidity_2m)}% • ${Math.round(cur.wind_speed_10m)} km/h</strong></div>
+            <div class="game-clue"><small>Local Time</small><strong>${localT}</strong></div>
+          </div>
+          <div class="game-options" id="game-opts">${options.map(o=>`<button type="button" class="game-opt-btn" data-city="${o.n}">${o.n}, ${o.c}</button>`).join('')}</div>
+          <div id="game-feedback" style="text-align:center;margin-top:0.9rem;font-weight:600;min-height:24px;"></div>`;
+        document.getElementById('game-opts').onclick = (e) => {
+          const btn = e.target.closest('.game-opt-btn'); if (!btn || btn.disabled) return;
+          document.querySelectorAll('.game-opt-btn').forEach(b => { b.disabled = true; if (b.dataset.city === target.n) b.classList.add('correct'); });
+          const fb = document.getElementById('game-feedback');
+          if (btn.dataset.city === target.n) {
+            state.gameStreak++; if (state.gameStreak > state.gameBest) state.gameBest = state.gameStreak;
+            haptic([15,30,15]);
+            fb.innerHTML = `<span style="color:#4ade80;">🎉 Correct! It's ${target.n}!</span> <button type="button" class="primary-btn" style="margin-left:10px;padding:5px 12px;" onclick="startNewGameRound()">Next Round →</button>`;
+          } else {
+            btn.classList.add('wrong'); state.gameStreak = 0; haptic(40);
+            fb.innerHTML = `<span style="color:#fb7185;">❌ It was ${target.n}, ${target.c}!</span> <button type="button" class="primary-btn" style="margin-left:10px;padding:5px 12px;" onclick="startNewGameRound()">Try Again ↺</button>`;
+          }
+          localStorage.setItem('weather_game_streak', state.gameStreak);
+          localStorage.setItem('weather_game_best', state.gameBest);
+          document.getElementById('game-streak').textContent = state.gameStreak;
+          document.getElementById('game-best').textContent = state.gameBest;
+        };
+      } catch { stage.textContent = 'Could not load mystery city. Try again!'; }
+    }
+
+    // ================= DRONE, TWIN, OUTFIT, TICKER, PACKING =================
     function computeDroneIndex(current, curVis, curPrecip) {
       const wind = current.wind_speed_10m ?? 0, gusts = current.wind_gusts_10m ?? 0, visKm = (curVis ?? 10000) / 1000;
       const badCode = [51,53,55,61,63,65,80,81,82,95,96,99].includes(current.weather_code);
       let status = '🟢 Safe to Fly', color = '#4ade80', alt = '120m AGL (Max Legal)';
-      if (badCode || gusts >= 38 || wind >= 30 || visKm < 2 || curPrecip >= 65) {
-        status = '🔴 No-Fly Zone'; color = '#fb7185'; alt = '0m (Keep Grounded)';
-      } else if (gusts >= 24 || wind >= 18 || visKm < 5 || curPrecip >= 30) {
-        status = '🟡 Windy Caution'; color = '#fbbf24'; alt = '50m AGL (Low Hover)';
-      }
+      if (badCode || gusts >= 38 || wind >= 30 || visKm < 2 || curPrecip >= 65) { status = '🔴 No-Fly Zone'; color = '#fb7185'; alt = '0m (Grounded)'; }
+      else if (gusts >= 24 || wind >= 18 || visKm < 5 || curPrecip >= 30) { status = '🟡 Windy Caution'; color = '#fbbf24'; alt = '50m AGL (Low Hover)'; }
       return { status, color, alt, wind: Math.round(wind), gusts: Math.round(gusts), visKm: visKm.toFixed(1) };
     }
-
     function computeOutfit(tempC, curPrecip, curUV) {
       const tags = [];
-      if (tempC >= 30) tags.push('👕 Light Cotton Tee', '🩳 Breathable Shorts');
-      else if (tempC >= 20) tags.push('👕 Casual T-Shirt / Shirt', '👟 Comfortable Sneakers');
-      else if (tempC >= 12) tags.push('🧥 Light Jacket / Hoodie', '👖 Full-Length Jeans');
-      else tags.push('🧥 Heavy Winter Coat', '🧣 Scarf & Thermal Layer');
-      if (curPrecip >= 40) tags.push('☔ Carry Umbrella');
-      if (curUV >= 5) tags.push('🕶️ UV Sunglasses', '🧢 Cap / Hat');
+      if (tempC >= 30) tags.push('👕 Light Cotton Tee', '🩳 Breathable Wear');
+      else if (tempC >= 20) tags.push('👕 Casual Tee / Shirt', '👟 Sneakers');
+      else if (tempC >= 12) tags.push('🧥 Light Jacket / Hoodie', '👖 Full Jeans');
+      else tags.push('🧥 Winter Coat', '🧣 Thermal Layer');
+      if (curPrecip >= 40) tags.push('☔ Umbrella');
+      if (curUV >= 5) tags.push('🕶️ Sunglasses', '🧢 Cap');
       return tags;
     }
-
     async function findWeatherTwin(curTemp, curCode, curCityName) {
       const box = document.getElementById('twin-box'); if (!box) return;
-      const worldCities = [
-        { n:'Miami', c:'USA', lat:25.76, lon:-80.19 }, { n:'Tokyo', c:'Japan', lat:35.67, lon:139.65 },
-        { n:'London', c:'UK', lat:51.50, lon:-0.12 }, { n:'Sydney', c:'Australia', lat:-33.86, lon:151.20 },
-        { n:'Cairo', c:'Egypt', lat:30.04, lon:31.23 }, { n:'Paris', c:'France', lat:48.85, lon:2.35 },
-        { n:'Singapore', c:'Singapore', lat:1.35, lon:103.81 }, { n:'Rio de Janeiro', c:'Brazil', lat:-22.90, lon:-43.17 },
-        { n:'Cape Town', c:'South Africa', lat:-33.92, lon:18.42 }, { n:'Dubai', c:'UAE', lat:25.20, lon:55.27 },
-        { n:'New York', c:'USA', lat:40.71, lon:-74.00 }, { n:'Reykjavik', c:'Iceland', lat:64.14, lon:-21.94 }
-      ].filter(x => x.n.toLowerCase() !== curCityName.toLowerCase());
+      const list = GAME_CITIES.filter(x => x.n.toLowerCase() !== curCityName.toLowerCase());
       try {
-        const res = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${worldCities.map(x=>x.lat).join(',')}&longitude=${worldCities.map(x=>x.lon).join(',')}&current=temperature_2m,weather_code`)).json();
+        const res = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${list.map(x=>x.lat).join(',')}&longitude=${list.map(x=>x.lon).join(',')}&current=temperature_2m,weather_code`)).json();
         const arr = Array.isArray(res) ? res : [res];
         let best = null, bestScore = Infinity;
-        worldCities.forEach((city, i) => {
-          const ct = arr[i]?.current?.temperature_2m, cc = arr[i]?.current?.weather_code;
-          if (ct == null) return;
-          const score = Math.abs(ct - curTemp) + (cc === curCode ? 0 : 2.5);
-          if (score < bestScore) { bestScore = score; best = { ...city, temp: ct, code: cc }; }
-        });
+        list.forEach((city, i) => { const ct = arr[i]?.current?.temperature_2m, cc = arr[i]?.current?.weather_code; if (ct == null) return; const sc = Math.abs(ct-curTemp)+(cc===curCode?0:2.5); if (sc < bestScore) { bestScore = sc; best = { ...city, temp: ct, code: cc }; } });
         if (!best) return;
-        box.innerHTML = `
-          <div>
-            <div style="font-size:0.72rem;color:#c4b5fd;font-weight:700;text-transform:uppercase;">Global Weather Twin</div>
-            <div style="font-size:0.95rem;font-weight:700;margin-top:2px;">${esc(curCityName)} matches <span style="color:#fbbf24;">${best.n}, ${best.c}</span></div>
-            <div style="font-size:0.76rem;color:var(--text-secondary);">${fmtTemp(best.temp)} • ${getWeatherDesc(best.code)} right now</div>
-          </div>
-          <button type="button" class="twin-jump-btn" id="twin-jump-btn">Visit ✈️ ${best.n}</button>`;
+        box.innerHTML = `<div><div style="font-size:0.71rem;color:#c4b5fd;font-weight:700;text-transform:uppercase;">Global Weather Twin</div><div style="font-size:0.93rem;font-weight:700;margin-top:2px;">${esc(curCityName)} matches <span style="color:#fbbf24;">${best.n}, ${best.c}</span></div><div style="font-size:0.75rem;color:var(--text-secondary);">${fmtTemp(best.temp)} • ${getWeatherDesc(best.code)}</div></div><button type="button" class="twin-jump-btn" id="twin-jump-btn">Visit ✈️ ${best.n}</button>`;
         document.getElementById('twin-jump-btn').onclick = () => fetchWeatherByCity(best.n);
-      } catch { box.textContent = 'Weather twin unavailable right now.'; }
+      } catch { box.textContent = 'Weather twin unavailable.'; }
     }
-
     function toggleSPFTimer() {
       const btn = document.getElementById('spf-btn'), lbl = document.getElementById('spf-label');
-      if (state.spfTimerId) {
-        clearInterval(state.spfTimerId); state.spfTimerId = null; state.spfSecondsLeft = 0;
-        if (btn) btn.textContent = '▶ Start 2h Timer'; if (lbl) lbl.textContent = '🧴 Sunscreen Reapply Timer';
-        return;
-      }
-      haptic(15); state.spfSecondsLeft = 7200; // 2 hours
-      if (btn) btn.textContent = '⏹ Stop';
+      if (state.spfTimerId) { clearInterval(state.spfTimerId); state.spfTimerId=null; if(btn)btn.textContent='▶ Start 2h Timer'; if(lbl)lbl.textContent='🧴 Sunscreen Reapply Timer'; return; }
+      haptic(15); state.spfSecondsLeft = 7200; if (btn) btn.textContent = '⏹ Stop';
       const tick = () => {
-        if (state.spfSecondsLeft <= 0) {
-          clearInterval(state.spfTimerId); state.spfTimerId = null; haptic([30,50,30]);
-          if (lbl) lbl.textContent = '☀️ Time to reapply sunscreen!';
-          if (btn) btn.textContent = '▶ Start 2h Timer';
-          if (Notification.permission === 'granted') new Notification('🧴 Sunscreen Reminder', { body: '2 hours elapsed — time to reapply SPF!' });
-          return;
-        }
-        const h = Math.floor(state.spfSecondsLeft / 3600), m = Math.floor((state.spfSecondsLeft % 3600) / 60), s = state.spfSecondsLeft % 60;
+        if (state.spfSecondsLeft <= 0) { clearInterval(state.spfTimerId); state.spfTimerId=null; haptic([30,50,30]); if(lbl)lbl.textContent='☀️ Reapply sunscreen now!'; if(btn)btn.textContent='▶ Start 2h Timer'; return; }
+        const h=Math.floor(state.spfSecondsLeft/3600), m=Math.floor((state.spfSecondsLeft%3600)/60), s=state.spfSecondsLeft%60;
         if (lbl) lbl.textContent = `🧴 Reapply SPF in ${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
         state.spfSecondsLeft--;
       };
       tick(); state.spfTimerId = setInterval(tick, 1000);
     }
 
-    // ================= LO-FI MUSIC STUDIO =================
-    const lofiStudio = (() => {
-      let ctx=null, master=null, noiseNode=null, chordTimer=null, on=false, mode='stars', step=0;
-      const progs = {
-        rain:   [[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,349.2],[164.8,196,246.9,293.7]],
-        thunder:[[220,261.6,329.6,392],[174.6,220,261.6,329.6],[146.8,174.6,220,261.6],[164.8,196,246.9,293.7]],
-        sun:    [[261.6,329.6,392,493.9],[293.7,349.2,440,523.3],[329.6,392,493.9,587.3],[220,261.6,329.6,392]],
-        stars:  [[196,246.9,293.7,369.9],[164.8,196,246.9,329.6],[174.6,220,261.6,329.6],[146.8,196,220,293.7]]
-      };
-      function startAmb(m) {
-        if (noiseNode) { try{noiseNode.stop();noiseNode.disconnect();}catch{} noiseNode=null; }
-        const len=ctx.sampleRate*3, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
-        let b0=0,b1=0,b2=0; for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=0.997*b0+w*0.029;b1=0.985*b1+w*0.032;b2=0.95*b2+w*0.048;d[i]=(b0+b1+b2+w*0.1)*0.55;}
-        const src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
-        src.buffer=buf; src.loop=true; f.type=(m==='rain'||m==='thunder')?'bandpass':'lowpass'; f.frequency.value=(m==='rain'||m==='thunder')?1050:320; g.gain.value=(m==='rain'||m==='thunder')?0.2:0.08;
-        src.connect(f).connect(g).connect(master); src.start(); noiseNode=src;
-      }
-      function playChord() {
-        if (!on||!ctx) return; const notes=(progs[mode]||progs.stars)[step++%4], now=ctx.currentTime;
-        notes.forEach((freq, idx) => {
-          const osc=ctx.createOscillator(), lp=ctx.createBiquadFilter(), g=ctx.createGain();
-          osc.type='triangle'; osc.frequency.value=freq; lp.type='lowpass'; lp.frequency.value=mode==='sun'?1400:850;
-          g.gain.setValueAtTime(0.0001,now+idx*0.04); g.gain.linearRampToValueAtTime(0.06,now+idx*0.04+0.15); g.gain.exponentialRampToValueAtTime(0.0001,now+2.6);
-          osc.connect(lp).connect(g).connect(master); osc.start(now+idx*0.04); osc.stop(now+2.7);
-        });
-      }
-      return {
-        toggle() {
-          haptic(15); on=!on;
-          if(on){ if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.001;master.connect(ctx.destination);} if(ctx.state==='suspended')ctx.resume(); startAmb(mode); playChord(); chordTimer=setInterval(playChord,mode==='sun'?2200:2800); master.gain.linearRampToValueAtTime(0.6,ctx.currentTime+0.5); els.lofiBtn.textContent='🎹 Lo-Fi ON'; els.lofiBtn.classList.add('active'); }
-          else { if(chordTimer){clearInterval(chordTimer);chordTimer=null;} if(master&&ctx){master.gain.linearRampToValueAtTime(0.0001,ctx.currentTime+0.3);setTimeout(()=>{if(!on&&noiseNode){try{noiseNode.stop();}catch{}noiseNode=null;}},350);} els.lofiBtn.textContent='🎹 Lo-Fi'; els.lofiBtn.classList.remove('active'); }
-        },
-        setMode(m) { mode=m; if(on&&ctx) startAmb(m); }
-      };
-    })();
-
-    // Live Ticker & Packing List
     async function loadLiveTicker() {
       const cities=[{n:'Chennai',lat:13.08,lon:80.27},{n:'Bengaluru',lat:12.97,lon:77.59},{n:'Mumbai',lat:19.07,lon:72.87},{n:'New Delhi',lat:28.61,lon:77.20},{n:'Ooty',lat:11.41,lon:76.69},{n:'Goa',lat:15.49,lon:73.82},{n:'Tokyo',lat:35.67,lon:139.65},{n:'London',lat:51.50,lon:-0.12},{n:'Dubai',lat:25.20,lon:55.27}];
       try {
@@ -640,7 +744,6 @@
         track.onclick=(e)=>{const it=e.target.closest('.ticker-item');if(it?.dataset.tickerCity)fetchWeatherByCity(it.dataset.tickerCity);};
       } catch {}
     }
-
     async function generatePackingList() {
       const city=document.getElementById('pack-city').value.trim(), days=parseInt(document.getElementById('pack-days').value,10), out=document.getElementById('pack-results');
       if(!city)return; out.textContent='Analyzing forecast...';
@@ -686,7 +789,6 @@
         if(state.radarMap) state.quakes.forEach(q=>{const [qLon,qLat]=q.geometry.coordinates;L.circleMarker([qLat,qLon],{radius:6,color:'#fb7185',weight:2,fillColor:'#e11d48',fillOpacity:0.75}).addTo(state.radarMap).bindPopup(`<strong>M ${(q.properties.mag??0).toFixed(1)}</strong><br/>${esc(q.properties.place)}`);});
       } catch { if(box)box.innerHTML=`<div style="font-size:0.8rem;color:var(--text-secondary)">USGS feed unavailable.</div>`; }
     }
-
     function getMoonPhaseInfo(date = new Date()) {
       const syn=29.53058867,ref=Date.UTC(2000,0,6,18,14,0),phase=((((date.getTime()-ref)/86400000)%syn+syn)%syn)/syn,illum=Math.round(((1-Math.cos(phase*2*Math.PI))/2)*100);
       const name=phase<0.03||phase>0.97?'New Moon':phase<0.22?'Waxing Crescent':phase<0.28?'First Quarter':phase<0.47?'Waxing Gibbous':phase<0.53?'Full Moon':phase<0.72?'Waning Gibbous':phase<0.78?'Last Quarter':'Waning Crescent';
@@ -945,6 +1047,7 @@
       const curUV=hourly.uv_index?.[hIdx]??daily.uv_index_max?.[0], curDew=hourly.dew_point_2m?.[hIdx], curVis=hourly.visibility?.[hIdx], curPrecip=hourly.precipitation_probability?.[hIdx]??0;
       const aqiCur=state.aqi?.current||{}, aqiInfo=getAQIInfo(aqiCur.us_aqi??aqiCur.european_aqi), solar=computeSolarStats(hourly,hIdx,state.solarKW);
 
+      const cravings = getDesiCravings(current.temperature_2m, current.weather_code, isDay);
       const drone = computeDroneIndex(current, curVis, curPrecip);
       const outfitTags = computeOutfit(current.temperature_2m, curPrecip, curUV ?? 0);
 
@@ -975,25 +1078,21 @@
         <section class="time-machine-bar"><div class="tm-head"><strong style="font-size:0.85rem;">${t('tmTitle')}</strong><span class="tm-badge" id="tm-badge">${t('tmLive')}</span></div><div class="tm-slider-wrap"><input type="range" id="tm-slider" min="0" max="23" value="0" /><div class="tm-ticks"><span>Now</span><span>+6h</span><span>+12h</span><span>+18h</span><span>+23h</span></div></div><button type="button" class="tm-reset-btn" id="tm-reset-btn">↺ Live</button></section>
         <section class="bento-card tilt-card span-hero" data-card-id="hero">${editCtrl()}<div class="hero-top"><div><div class="hero-city">${esc(name)}${country?`, ${esc(country)}`:''}</div><div class="hero-clock" id="live-clock"></div></div><button type="button" class="pin-toggle-btn ${pinned?'pinned':''}" id="pin-current-btn">${pinned?'★ Pinned':'☆ Pin'}</button></div><div class="hero-main"><div><div class="hero-temp" id="hero-temp-val">${convertTemp(current.temperature_2m)}°<span style="font-size:1.5rem;color:var(--text-secondary)">${u}</span></div><div class="hero-condition" id="hero-cond-val">${getWeatherDesc(current.weather_code)}</div>${yoyHtml}</div><div class="hero-svg-wrap" id="hero-svg-box">${getAnimatedSVG(current.weather_code,isDay)}</div></div><div class="hero-pills"><div class="stat-pill"><span>Feels</span><b id="hero-feels">${fmtTemp(current.apparent_temperature)}</b></div><div class="stat-pill"><span>H/L</span>${fmtTemp(daily.temperature_2m_max[0])}/${fmtTemp(daily.temperature_2m_min[0])}</div><div class="stat-pill"><span>Humidity</span><b id="hero-hum">${fmtPct(current.relative_humidity_2m)}</b></div><div class="stat-pill"><span>Rain</span><b id="hero-rain">${fmtPct(curPrecip)}</b></div></div></section>
         <section class="bento-card tilt-card span-chart" data-card-id="chart">${editCtrl()}<div class="card-label"><span>${t('chartTitle')}</span><div class="chart-legend"><span><i class="legend-dot" style="background:#f59e0b"></i>°${u}</span><span><i class="legend-dot" style="background:#38bdf8"></i>Rain%</span></div></div><div class="chart-container"><canvas id="temp-chart"></canvas></div></section>
-        ${marineHtml}
 
-        <!-- NEW: DRONE FLYING INDEX + GLOBAL WEATHER TWIN & OUTFIT -->
-        <section class="bento-card tilt-card span-half" data-card-id="drone">${editCtrl()}
-          <div class="card-label"><span>${t('droneTitle')}</span><span style="color:${drone.color};font-weight:700;">${drone.status}</span></div>
-          <div class="drone-grid">
-            <div class="drone-box"><small>Surface Wind / Gusts</small><strong>${drone.wind} / ${drone.gusts} km/h</strong></div>
-            <div class="drone-box"><small>Visibility</small><strong>${drone.visKm} km</strong></div>
-            <div class="drone-box"><small>Rain Risk</small><strong>${Math.round(curPrecip)}%</strong></div>
-            <div class="drone-box"><small>Safe Ceiling</small><strong style="color:${drone.color};">${drone.alt}</strong></div>
+        <!-- NEW: DESI WEATHER CRAVINGS & MOOD CARD -->
+        <section class="bento-card tilt-card span-full" data-card-id="cravings">${editCtrl()}
+          <div class="card-label"><span>${t('cravingsTitle')}</span><span>Matched to ${fmtTemp(current.temperature_2m)} • ${getWeatherDesc(current.weather_code)}</span></div>
+          <div class="craving-grid">
+            <div class="craving-box"><small>Best Food Craving</small><strong>${cravings.food}</strong></div>
+            <div class="craving-box"><small>Perfect Drink</small><strong>${cravings.drink}</strong></div>
+            <div class="craving-box"><small>Vibe & Mood</small><strong>${cravings.mood}</strong></div>
           </div>
         </section>
 
-        <section class="bento-card tilt-card span-half" data-card-id="twin">${editCtrl()}
-          <div class="card-label"><span>${t('twinTitle')}</span><span>UV: ${getUVLabel(curUV)}</span></div>
-          <div class="twin-banner" id="twin-box"><span style="font-size:0.8rem;color:var(--text-secondary);">Finding your global weather twin...</span></div>
-          <div class="outfit-tags">${outfitTags.map(tg=>`<span class="outfit-pill">${tg}</span>`).join('')}</div>
-          <div class="spf-bar"><span id="spf-label">🧴 Sunscreen Reapply Timer</span><button type="button" class="spf-btn" id="spf-btn">${state.spfTimerId?'⏹ Stop':'▶ Start 2h Timer'}</button></div>
-        </section>
+        ${marineHtml}
+
+        <section class="bento-card tilt-card span-half" data-card-id="drone">${editCtrl()}<div class="card-label"><span>${t('droneTitle')}</span><span style="color:${drone.color};font-weight:700;">${drone.status}</span></div><div class="drone-grid"><div class="drone-box"><small>Surface Wind / Gusts</small><strong>${drone.wind} / ${drone.gusts} km/h</strong></div><div class="drone-box"><small>Visibility</small><strong>${drone.visKm} km</strong></div><div class="drone-box"><small>Rain Risk</small><strong>${Math.round(curPrecip)}%</strong></div><div class="drone-box"><small>Safe Ceiling</small><strong style="color:${drone.color};">${drone.alt}</strong></div></div></section>
+        <section class="bento-card tilt-card span-half" data-card-id="twin">${editCtrl()}<div class="card-label"><span>${t('twinTitle')}</span><span>UV: ${getUVLabel(curUV)}</span></div><div class="twin-banner" id="twin-box"><span style="font-size:0.8rem;color:var(--text-secondary);">Finding your global weather twin...</span></div><div class="outfit-tags">${outfitTags.map(tg=>`<span class="outfit-pill">${tg}</span>`).join('')}</div><div class="spf-bar"><span id="spf-label">🧴 Sunscreen Reapply Timer</span><button type="button" class="spf-btn" id="spf-btn">${state.spfTimerId?'⏹ Stop':'▶ Start 2h Timer'}</button></div></section>
 
         <section class="bento-card span-hourly" data-card-id="hourly">${editCtrl()}<div class="card-label"><span>${t('hourlyTitle')}</span><span>Tap any hour</span></div><div class="hourly-track" id="hourly-track">${hourlyHTML}</div><div class="detail-drawer" id="hourly-drawer"></div></section>
         <section class="bento-card span-radar" data-card-id="radar">${editCtrl()}<div class="card-label"><span>${t('radarTitle')}</span><div class="map-style-tabs" id="map-style-tabs"><button type="button" class="style-tab ${state.mapStyle==='voyager'?'active':''}" data-style="voyager">🗺️ Voyager</button><button type="button" class="style-tab ${state.mapStyle==='dark'?'active':''}" data-style="dark">🌑 Dark</button><button type="button" class="style-tab" data-focus="india">🇮🇳 India</button><button type="button" class="style-tab" data-focus="city">🎯 City</button></div></div><div id="radar-map"></div><div class="radar-controls"><button type="button" class="radar-play-btn" id="radar-play-btn">▶ Play</button><input type="range" class="radar-slider" id="radar-slider" min="0" max="5" value="5" /><span class="radar-time-label" id="radar-time-label">Loading...</span></div></section>
@@ -1083,13 +1182,30 @@
       state.lastPosterDataUrl=c.toDataURL('image/png'); document.getElementById('snapshot-preview-img').src=state.lastPosterDataUrl; openModal('share-modal');
     }
 
-    function startClock(tz){ if(state.clockInterval)clearInterval(state.clockInterval); const tick=()=>{const el=document.getElementById('live-clock');if(!el)return;try{const n=new Date();el.textContent=`${n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:tz})} • ${n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true,timeZone:tz})}`;}catch{}}; tick(); state.clockInterval=setInterval(tick,1000); }
+    function startClock(tz){
+      if(state.clockInterval)clearInterval(state.clockInterval);
+      const tick=()=>{
+        try{
+          const n=new Date();
+          const dStr=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:tz});
+          const tStr=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true,timeZone:tz});
+          const el=document.getElementById('live-clock'); if(el)el.textContent=`${dStr} • ${tStr}`;
+          const dc=document.getElementById('desk-clock'); if(dc)dc.textContent=n.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:tz}).replace(/\s?[AP]M/,'');
+          const dd=document.getElementById('desk-date'); if(dd)dd.textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:tz});
+        }catch{}
+      };
+      tick(); state.clockInterval=setInterval(tick,1000);
+    }
     const openModal=(id)=>document.getElementById(id)?.classList.remove('hidden');
     const closeModal=(id)=>document.getElementById(id)?.classList.add('hidden');
     function dismissSplash(){ if(state.splashDismissed)return; state.splashDismissed=true; els.splash.classList.add('fade-out'); els.appShell.classList.add('visible'); }
 
     // Event Listeners
     document.getElementById('splash-svg').innerHTML = getAnimatedSVG(1,1);
+    els.deskBtn.onclick = openDeskMode;
+    document.getElementById('desk-exit-btn').onclick = closeDeskMode;
+    document.getElementById('desk-lofi-btn').onclick = () => lofiStudio.toggle();
+    els.gameBtn.onclick = () => { openModal('game-modal'); startNewGameRound(); };
     els.micBtn.onclick = startVoiceSearch;
     els.speakBtn.onclick = speakWeatherBriefing;
     els.searchBtn.onclick = () => fetchWeatherByCity();
@@ -1119,6 +1235,7 @@
     document.getElementById('native-share-btn').onclick = async () => { if(!state.lastPosterDataUrl)return; try{const f=new File([await(await fetch(state.lastPosterDataUrl)).blob()],'weather.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else document.getElementById('download-poster-btn').click();}catch{} };
     document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
     document.addEventListener('click',e=>{if(!e.target.closest('.search-wrapper'))els.suggestions.classList.remove('open');if(e.target.classList.contains('overlay-modal'))e.target.classList.add('hidden');});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDeskMode();});
 
     const urlCity = new URLSearchParams(window.location.search).get('city');
     renderPinnedBar(); loadLiveTicker(); setTimeout(dismissSplash, 3000);
