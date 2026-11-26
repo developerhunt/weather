@@ -38,7 +38,7 @@
     body[data-skin="oled"] { background:#000!important; --accent:#fbbf24; --accent-2:#38bdf8; --card-bg:#09090b; --card-border:rgba(255,255,255,0.14); }
     body[data-skin="minimal"] { background:linear-gradient(145deg,#e2e8f0,#f8fafc 50%,#cbd5e1)!important; --text-primary:#0f172a; --text-secondary:#475569; --text-muted:#64748b; --accent:#d97706; --accent-2:#0284c7; --card-bg:rgba(255,255,255,0.78); --card-border:rgba(15,23,42,0.12); --card-highlight:rgba(255,255,255,0.8); }
     body[data-skin="minimal"] #location-input, body[data-skin="minimal"] .tool-btn, body[data-skin="minimal"] .unit-switch, body[data-skin="minimal"] .pin-chip, body[data-skin="minimal"] .skin-select { background:rgba(255,255,255,0.85); color:#0f172a; border-color:rgba(15,23,42,0.14); }
-    body[data-skin="minimal"] .stat-pill, body[data-skin="minimal"] .atmo-item, body[data-skin="minimal"] .hour-chip, body[data-skin="minimal"] .astro-slot, body[data-skin="minimal"] .moon-box, body[data-skin="minimal"] .quake-item, body[data-skin="minimal"] .garden-box { background:rgba(15,23,42,0.05); }
+    body[data-skin="minimal"] .stat-pill, body[data-skin="minimal"] .atmo-item, body[data-skin="minimal"] .hour-chip, body[data-skin="minimal"] .astro-slot, body[data-skin="minimal"] .moon-box, body[data-skin="minimal"] .quake-item, body[data-skin="minimal"] .garden-box, body[data-skin="minimal"] .drone-box, body[data-skin="minimal"] .outfit-pill { background:rgba(15,23,42,0.05); }
     body[data-skin="minimal"] footer, body[data-skin="minimal"] .ticker-wrap { background:rgba(255,255,255,0.8); }
 
     #weather-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
@@ -48,11 +48,11 @@
     .splash-title { font-family:var(--font-display); font-size:2rem; font-weight:700; background:linear-gradient(90deg,#f8fafc,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
     .splash-spinner { width:36px; height:36px; margin-top:1.4rem; border-radius:50%; border:3px solid rgba(255,255,255,0.15); border-top-color:var(--accent); animation:spin 0.9s linear infinite; }
 
-    /* Live World & India Ticker */
+    /* Live Ticker */
     .ticker-wrap { position:relative; z-index:2; width:100%; overflow:hidden; background:rgba(15,23,42,0.65); backdrop-filter:blur(12px); border-bottom:1px solid var(--card-border); padding:6px 0; }
     .ticker-track { display:inline-flex; gap:1.8rem; white-space:nowrap; animation:tickerScroll 36s linear infinite; padding-left:100%; }
     .ticker-wrap:hover .ticker-track { animation-play-state:paused; }
-    .ticker-item { display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600; color:var(--text-primary); cursor:pointer; padding:2px 8px; border-radius:999px; transition:background 0.2s; }
+    .ticker-item { display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; font-weight:600; color:var(--text-primary); cursor:pointer; padding:2px 8px; border-radius:999px; }
     .ticker-item:hover { background:rgba(245,158,11,0.2); color:var(--accent); }
     .ticker-temp { color:var(--accent); font-family:var(--font-display); }
     @keyframes tickerScroll { 0%{transform:translateX(0);} 100%{transform:translateX(-100%);} }
@@ -138,6 +138,22 @@
     .span-half { grid-column:span 6; }
     .span-full { grid-column:span 12; }
 
+    /* New Feature Styles: Drone, Weather Twin, Outfit & SPF Timer */
+    .drone-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0.6rem; }
+    .drone-box { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); padding:9px 11px; border-radius:12px; }
+    .drone-box small { display:block; font-size:0.69rem; color:var(--text-secondary); margin-bottom:2px; }
+    .drone-box strong { font-family:var(--font-display); font-size:0.98rem; }
+
+    .twin-banner { display:flex; align-items:center; justify-content:space-between; gap:0.8rem; padding:12px 14px; border-radius:14px; background:linear-gradient(135deg,rgba(168,85,247,0.16),rgba(56,189,248,0.14)); border:1px solid rgba(168,85,247,0.35); margin-bottom:0.8rem; }
+    .twin-jump-btn { padding:6px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(15,23,42,0.7); color:#f8fafc; font-size:0.76rem; font-weight:600; cursor:pointer; white-space:nowrap; }
+    .twin-jump-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+    .outfit-tags { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.85rem; }
+    .outfit-pill { padding:6px 11px; border-radius:999px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); font-size:0.8rem; font-weight:500; }
+    .spf-bar { display:flex; align-items:center; justify-content:space-between; gap:0.75rem; padding:9px 12px; border-radius:12px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); font-size:0.8rem; }
+    .spf-btn { padding:5px 11px; border-radius:9px; border:none; background:var(--accent); color:#0f172a; font-weight:700; font-size:0.76rem; cursor:pointer; white-space:nowrap; }
+
+    /* Existing Card Styles */
     .hero-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.7rem; }
     .hero-city { font-family:var(--font-display); font-size:1.5rem; font-weight:700; line-height:1.2; }
     .hero-clock { font-size:0.82rem; color:var(--text-secondary); margin-top:4px; }
@@ -253,7 +269,7 @@
     .astro-slot.gold { border-color:rgba(245,158,11,0.35); background:rgba(245,158,11,0.08); }
     .astro-slot.blue { border-color:rgba(56,189,248,0.35); background:rgba(56,189,248,0.08); }
 
-    /* Packing Checklist & Modals */
+    /* Modals */
     .overlay-modal { position:fixed; inset:0; background:rgba(2,6,23,0.78); backdrop-filter:blur(10px); display:flex; align-items:center; justify-content:center; z-index:2500; padding:1rem; opacity:1; visibility:visible; transition:opacity 0.25s; color:#f8fafc; }
     .overlay-modal.hidden { opacity:0; visibility:hidden; pointer-events:none; }
     .modal-panel { background:#0f172a; border:1px solid rgba(255,255,255,0.14); border-radius:22px; width:100%; max-width:560px; max-height:88vh; overflow-y:auto; padding:1.45rem; }
@@ -264,7 +280,7 @@
     .primary-btn { padding:9px 17px; border-radius:11px; border:none; background:linear-gradient(135deg,#f59e0b,#d97706); color:#0f172a; font-family:var(--font-display); font-weight:700; font-size:0.84rem; cursor:pointer; }
     .pack-list { display:flex; flex-direction:column; gap:0.45rem; margin-top:0.8rem; }
     .pack-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:11px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); cursor:pointer; font-size:0.86rem; }
-    .pack-item input { accent-color:#f59e0b; width:16px; height:16px; cursor:pointer; }
+    .pack-item input { accent-color:#f59e0b; width:16px; height:16px; }
     .pack-item.done { opacity:0.55; text-decoration:line-through; }
 
     .embed-code-box { width:100%; min-height:100px; background:#020617; color:#7dd3fc; border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:11px; font-family:monospace; font-size:0.77rem; margin-bottom:0.8rem; }
@@ -343,7 +359,7 @@
         </div>
         <button type="button" class="tool-btn" id="speak-btn" title="Spoken Briefing">🗣️</button>
         <button type="button" class="tool-btn" id="gps-btn" title="GPS">📍</button>
-        <button type="button" class="tool-btn" id="lofi-btn" title="Weather-Reactive Lo-Fi Music Studio">🎹 Lo-Fi</button>
+        <button type="button" class="tool-btn" id="lofi-btn" title="Weather-Reactive Lo-Fi Music">🎹 Lo-Fi</button>
         <button type="button" class="tool-btn" id="alert-btn" title="Rain Alerts">🔔</button>
         <button type="button" class="tool-btn" id="layout-btn" title="Customize Bento Grid">🧩</button>
         <button type="button" class="tool-btn" id="pack-btn" title="Auto Trip Packing List">🎒 Pack</button>
@@ -374,7 +390,7 @@
       </div>
     </div>
 
-    <div id="loader"><div class="mini-spinner"></div><span>Syncing weather, soil, ISS, USGS seismic & radar feeds...</span></div>
+    <div id="loader"><div class="mini-spinner"></div><span>Syncing weather, drone, twin, soil, ISS & radar feeds...</span></div>
     <div id="offline-banner"></div>
     <div id="error-banner"></div>
     <main id="bento-root" class="bento-grid"></main>
@@ -383,18 +399,13 @@
   <div id="ip-location">Detecting IPv4 & location...</div>
   <footer>🌍 Hosted by <strong>Pradeepkumar G</strong></footer>
 
-  <!-- Trip Packing Checklist Modal -->
+  <!-- Modals -->
   <div id="pack-modal" class="overlay-modal hidden">
     <div class="modal-panel">
       <div class="modal-header"><h3>🎒 Smart Trip Packing Checklist</h3><button type="button" class="close-x" data-close="pack-modal">&times;</button></div>
       <div class="modal-form-row">
         <input class="modal-input" id="pack-city" placeholder="Destination (e.g., Munnar, Ooty)" />
-        <select class="modal-input" id="pack-days" style="max-width:120px;">
-          <option value="2">2 Days</option>
-          <option value="3" selected>3 Days</option>
-          <option value="5">5 Days</option>
-          <option value="7">7 Days</option>
-        </select>
+        <select class="modal-input" id="pack-days" style="max-width:120px;"><option value="2">2 Days</option><option value="3" selected>3 Days</option><option value="5">5 Days</option><option value="7">7 Days</option></select>
         <button type="button" class="primary-btn" id="pack-go-btn">Generate</button>
       </div>
       <div id="pack-results" style="font-size:0.86rem;color:#94a3b8;">Enter destination & trip duration to generate a weather-smart packing checklist.</div>
@@ -451,15 +462,16 @@
     const haptic = (p = 12) => { try { navigator.vibrate?.(p); } catch {} };
 
     const I18N = {
-      en: { brand:'Weather Forecast', tmTitle:'⏳ 24-Hour Time Machine', tmLive:'LIVE NOW', chartTitle:'24-Hour Temp & Rain', hourlyTitle:'Hourly Breakdown', radarTitle:'Live Rain Radar + Seismic Map', globeTitle:'3D Earth Globe + Live ISS', issTitle:'🛰️ Live ISS Space Station', quakeTitle:'🌋 Nearby Earthquakes (USGS)', gardenTitle:'🌱 Smart Garden & Soil Care', dailyTitle:'7-Day Forecast', aqiTitle:'Air Quality (US AQI)', windTitle:'Wind Compass', sunTitle:'Sun Trajectory', atmoTitle:'Atmosphere', polTitle:'Pollutant Breakdown', solarTitle:'Rooftop Solar Estimator', marineTitle:'Coastal Marine & Beach Safety', stripesTitle:'25-Year Warming Stripes', astroTitle:'Astronomy & Golden Hour' },
-      ta: { brand:'வானிலை அறிக்கை', tmTitle:'⏳ 24-மணி நேர வானிலை', tmLive:'நேரலை', chartTitle:'24-மணி வெப்பநிலை & மழை', hourlyTitle:'மணிநேர விவரம்', radarTitle:'மழை ரேடார் & நிலநடுக்கம்', globeTitle:'3D பூமி + ISS செயற்கைக்கோள்', issTitle:'🛰️ விண்வெளி நிலையம் (ISS)', quakeTitle:'🌋 அருகிலுள்ள நிலநடுக்கம்', gardenTitle:'🌱 தோட்டம் & மண் ஈரப்பதம்', dailyTitle:'7-நாள் முன்னறிவிப்பு', aqiTitle:'காற்று தரம்', windTitle:'காற்று திசை', sunTitle:'சூரிய பாதை', atmoTitle:'வளிமண்டலம்', polTitle:'காற்று மாசு விவரம்', solarTitle:'சோலார் கணிப்பான்', marineTitle:'கடற்கரை பாதுகாப்பு', stripesTitle:'25-ஆண்டு காலநிலை மாற்றம்', astroTitle:'வானியல் & கோல்டன் ஹவர்' },
-      th: { brand:'Vaanilai Pro', tmTitle:'⏳ 24-Hr Time Machine', tmLive:'LIVE Ipo', chartTitle:'24-Hr Temp & Mazhai', hourlyTitle:'Mani Nera Details', radarTitle:'Mazhai Radar + Quake Map', globeTitle:'3D Globe + Live ISS', issTitle:'🛰️ Live ISS Space Tracker', quakeTitle:'🌋 Pakkathu Earthquakes', gardenTitle:'🌱 Garden & Chedi Care', dailyTitle:'7-Naal Vaanilai', aqiTitle:'Kaatru Tharam', windTitle:'Kaatru Compass', sunTitle:'Suriyan Pathai', atmoTitle:'Atmosphere', polTitle:'Dust & Pollution Chart', solarTitle:'Veetu Solar Estimator', marineTitle:'Beach & Alai Safety', stripesTitle:'25-Varusha Warming Stripes', astroTitle:'Moon & Golden Hour' }
+      en: { brand:'Weather Forecast', tmTitle:'⏳ 24-Hour Time Machine', tmLive:'LIVE NOW', chartTitle:'24-Hour Temp & Rain', hourlyTitle:'Hourly Breakdown', radarTitle:'Live Rain Radar + Seismic Map', globeTitle:'3D Earth Globe + Live ISS', droneTitle:'🚁 Drone & Creator Flying Index', twinTitle:'🌍 Weather Twin & Outfit Guide', issTitle:'🛰️ Live ISS Space Station', quakeTitle:'🌋 Nearby Earthquakes (USGS)', gardenTitle:'🌱 Smart Garden & Soil Care', dailyTitle:'7-Day Forecast', aqiTitle:'Air Quality (US AQI)', windTitle:'Wind Compass', sunTitle:'Sun Trajectory', atmoTitle:'Atmosphere', polTitle:'Pollutant Breakdown', solarTitle:'Rooftop Solar Estimator', marineTitle:'Coastal Marine & Beach Safety', stripesTitle:'25-Year Warming Stripes', astroTitle:'Astronomy & Golden Hour' },
+      ta: { brand:'வானிலை அறிக்கை', tmTitle:'⏳ 24-மணி நேர வானிலை', tmLive:'நேரலை', chartTitle:'24-மணி வெப்பநிலை & மழை', hourlyTitle:'மணிநேர விவரம்', radarTitle:'மழை ரேடார் & நிலநடுக்கம்', globeTitle:'3D பூமி + ISS செயற்கைக்கோள்', droneTitle:'🚁 ட்ரோன் பறக்கும் பாதுகாப்பு', twinTitle:'🌍 வானிலை இரட்டை & உடை வழிகாட்டி', issTitle:'🛰️ விண்வெளி நிலையம் (ISS)', quakeTitle:'🌋 அருகிலுள்ள நிலநடுக்கம்', gardenTitle:'🌱 தோட்டம் & மண் ஈரப்பதம்', dailyTitle:'7-நாள் முன்னறிவிப்பு', aqiTitle:'காற்று தரம்', windTitle:'காற்று திசை', sunTitle:'சூரிய பாதை', atmoTitle:'வளிமண்டலம்', polTitle:'காற்று மாசு விவரம்', solarTitle:'சோலார் கணிப்பான்', marineTitle:'கடற்கரை பாதுகாப்பு', stripesTitle:'25-ஆண்டு காலநிலை மாற்றம்', astroTitle:'வானியல் & கோல்டன் ஹவர்' },
+      th: { brand:'Vaanilai Pro', tmTitle:'⏳ 24-Hr Time Machine', tmLive:'LIVE Ipo', chartTitle:'24-Hr Temp & Mazhai', hourlyTitle:'Mani Nera Details', radarTitle:'Mazhai Radar + Quake Map', globeTitle:'3D Globe + Live ISS', droneTitle:'🚁 Drone Flying Safety', twinTitle:'🌍 Weather Twin & Dress Guide', issTitle:'🛰️ Live ISS Space Tracker', quakeTitle:'🌋 Pakkathu Earthquakes', gardenTitle:'🌱 Garden & Chedi Care', dailyTitle:'7-Naal Vaanilai', aqiTitle:'Kaatru Tharam', windTitle:'Kaatru Compass', sunTitle:'Suriyan Pathai', atmoTitle:'Atmosphere', polTitle:'Dust & Pollution Chart', solarTitle:'Veetu Solar Estimator', marineTitle:'Beach & Alai Safety', stripesTitle:'25-Varusha Warming Stripes', astroTitle:'Moon & Golden Hour' }
     };
     const t = (k) => I18N[state.lang]?.[k] || I18N.en[k] || k;
 
     const state = {
       isCelsius:true, lang:'en', solarKW:3, rainAlerts:false, editMode:false,
       weather:null, aqi:null, marine:null, lastYearTemp:null, iss:null, issTimer:null, quakes:[],
+      spfTimerId:null, spfSecondsLeft:0,
       location:{ name:'Coimbatore', country:'India', latitude:11.0168, longitude:76.9558, timezone:'Asia/Kolkata' },
       clockInterval:null, tempChart:null, polChart:null, radarMap:null, baseLayer:null, mapStyle:'voyager',
       radarLayers:[], radarFrames:[], radarIdx:0, radarTimer:null, radarPlaying:false,
@@ -501,146 +513,185 @@
     const haversineKm = (a1,o1,a2,o2) => { const R=6371,dA=(a2-a1)*Math.PI/180,dO=(o2-o1)*Math.PI/180,x=Math.sin(dA/2)**2+Math.cos(a1*Math.PI/180)*Math.cos(a2*Math.PI/180)*Math.sin(dO/2)**2; return Math.round(R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))); };
     const timeAgo = (ms) => { const h=Math.round((Date.now()-ms)/3600000); return h<1?'Just now':h<24?`${h}h ago`:`${Math.round(h/24)}d ago`; };
 
-    // ================= 1. PROCEDURAL WEATHER LO-FI MUSIC STUDIO =================
+    // ================= DRONE FLYING INDEX, WEATHER TWIN & OUTFIT ENGINE =================
+    function computeDroneIndex(current, curVis, curPrecip) {
+      const wind = current.wind_speed_10m ?? 0, gusts = current.wind_gusts_10m ?? 0, visKm = (curVis ?? 10000) / 1000;
+      const badCode = [51,53,55,61,63,65,80,81,82,95,96,99].includes(current.weather_code);
+      let status = '🟢 Safe to Fly', color = '#4ade80', alt = '120m AGL (Max Legal)';
+      if (badCode || gusts >= 38 || wind >= 30 || visKm < 2 || curPrecip >= 65) {
+        status = '🔴 No-Fly Zone'; color = '#fb7185'; alt = '0m (Keep Grounded)';
+      } else if (gusts >= 24 || wind >= 18 || visKm < 5 || curPrecip >= 30) {
+        status = '🟡 Windy Caution'; color = '#fbbf24'; alt = '50m AGL (Low Hover)';
+      }
+      return { status, color, alt, wind: Math.round(wind), gusts: Math.round(gusts), visKm: visKm.toFixed(1) };
+    }
+
+    function computeOutfit(tempC, curPrecip, curUV) {
+      const tags = [];
+      if (tempC >= 30) tags.push('👕 Light Cotton Tee', '🩳 Breathable Shorts');
+      else if (tempC >= 20) tags.push('👕 Casual T-Shirt / Shirt', '👟 Comfortable Sneakers');
+      else if (tempC >= 12) tags.push('🧥 Light Jacket / Hoodie', '👖 Full-Length Jeans');
+      else tags.push('🧥 Heavy Winter Coat', '🧣 Scarf & Thermal Layer');
+      if (curPrecip >= 40) tags.push('☔ Carry Umbrella');
+      if (curUV >= 5) tags.push('🕶️ UV Sunglasses', '🧢 Cap / Hat');
+      return tags;
+    }
+
+    async function findWeatherTwin(curTemp, curCode, curCityName) {
+      const box = document.getElementById('twin-box'); if (!box) return;
+      const worldCities = [
+        { n:'Miami', c:'USA', lat:25.76, lon:-80.19 }, { n:'Tokyo', c:'Japan', lat:35.67, lon:139.65 },
+        { n:'London', c:'UK', lat:51.50, lon:-0.12 }, { n:'Sydney', c:'Australia', lat:-33.86, lon:151.20 },
+        { n:'Cairo', c:'Egypt', lat:30.04, lon:31.23 }, { n:'Paris', c:'France', lat:48.85, lon:2.35 },
+        { n:'Singapore', c:'Singapore', lat:1.35, lon:103.81 }, { n:'Rio de Janeiro', c:'Brazil', lat:-22.90, lon:-43.17 },
+        { n:'Cape Town', c:'South Africa', lat:-33.92, lon:18.42 }, { n:'Dubai', c:'UAE', lat:25.20, lon:55.27 },
+        { n:'New York', c:'USA', lat:40.71, lon:-74.00 }, { n:'Reykjavik', c:'Iceland', lat:64.14, lon:-21.94 }
+      ].filter(x => x.n.toLowerCase() !== curCityName.toLowerCase());
+      try {
+        const res = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${worldCities.map(x=>x.lat).join(',')}&longitude=${worldCities.map(x=>x.lon).join(',')}&current=temperature_2m,weather_code`)).json();
+        const arr = Array.isArray(res) ? res : [res];
+        let best = null, bestScore = Infinity;
+        worldCities.forEach((city, i) => {
+          const ct = arr[i]?.current?.temperature_2m, cc = arr[i]?.current?.weather_code;
+          if (ct == null) return;
+          const score = Math.abs(ct - curTemp) + (cc === curCode ? 0 : 2.5);
+          if (score < bestScore) { bestScore = score; best = { ...city, temp: ct, code: cc }; }
+        });
+        if (!best) return;
+        box.innerHTML = `
+          <div>
+            <div style="font-size:0.72rem;color:#c4b5fd;font-weight:700;text-transform:uppercase;">Global Weather Twin</div>
+            <div style="font-size:0.95rem;font-weight:700;margin-top:2px;">${esc(curCityName)} matches <span style="color:#fbbf24;">${best.n}, ${best.c}</span></div>
+            <div style="font-size:0.76rem;color:var(--text-secondary);">${fmtTemp(best.temp)} • ${getWeatherDesc(best.code)} right now</div>
+          </div>
+          <button type="button" class="twin-jump-btn" id="twin-jump-btn">Visit ✈️ ${best.n}</button>`;
+        document.getElementById('twin-jump-btn').onclick = () => fetchWeatherByCity(best.n);
+      } catch { box.textContent = 'Weather twin unavailable right now.'; }
+    }
+
+    function toggleSPFTimer() {
+      const btn = document.getElementById('spf-btn'), lbl = document.getElementById('spf-label');
+      if (state.spfTimerId) {
+        clearInterval(state.spfTimerId); state.spfTimerId = null; state.spfSecondsLeft = 0;
+        if (btn) btn.textContent = '▶ Start 2h Timer'; if (lbl) lbl.textContent = '🧴 Sunscreen Reapply Timer';
+        return;
+      }
+      haptic(15); state.spfSecondsLeft = 7200; // 2 hours
+      if (btn) btn.textContent = '⏹ Stop';
+      const tick = () => {
+        if (state.spfSecondsLeft <= 0) {
+          clearInterval(state.spfTimerId); state.spfTimerId = null; haptic([30,50,30]);
+          if (lbl) lbl.textContent = '☀️ Time to reapply sunscreen!';
+          if (btn) btn.textContent = '▶ Start 2h Timer';
+          if (Notification.permission === 'granted') new Notification('🧴 Sunscreen Reminder', { body: '2 hours elapsed — time to reapply SPF!' });
+          return;
+        }
+        const h = Math.floor(state.spfSecondsLeft / 3600), m = Math.floor((state.spfSecondsLeft % 3600) / 60), s = state.spfSecondsLeft % 60;
+        if (lbl) lbl.textContent = `🧴 Reapply SPF in ${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+        state.spfSecondsLeft--;
+      };
+      tick(); state.spfTimerId = setInterval(tick, 1000);
+    }
+
+    // ================= LO-FI MUSIC STUDIO =================
     const lofiStudio = (() => {
       let ctx=null, master=null, noiseNode=null, chordTimer=null, on=false, mode='stars', step=0;
-      const progressions = {
-        rain:   [[220,261.6,329.6,392], [174.6,220,261.6,329.6], [196,246.9,293.7,349.2], [164.8,196,246.9,293.7]],
-        thunder:[[220,261.6,329.6,392], [174.6,220,261.6,329.6], [146.8,174.6,220,261.6], [164.8,196,246.9,293.7]],
-        sun:    [[261.6,329.6,392,493.9], [293.7,349.2,440,523.3], [329.6,392,493.9,587.3], [220,261.6,329.6,392]],
-        stars:  [[196,246.9,293.7,369.9], [164.8,196,246.9,329.6], [174.6,220,261.6,329.6], [146.8,196,220,293.7]]
+      const progs = {
+        rain:   [[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,349.2],[164.8,196,246.9,293.7]],
+        thunder:[[220,261.6,329.6,392],[174.6,220,261.6,329.6],[146.8,174.6,220,261.6],[164.8,196,246.9,293.7]],
+        sun:    [[261.6,329.6,392,493.9],[293.7,349.2,440,523.3],[329.6,392,493.9,587.3],[220,261.6,329.6,392]],
+        stars:  [[196,246.9,293.7,369.9],[164.8,196,246.9,329.6],[174.6,220,261.6,329.6],[146.8,196,220,293.7]]
       };
-      function startAmbience(m) {
-        if (noiseNode) { try { noiseNode.stop(); noiseNode.disconnect(); } catch {} noiseNode=null; }
+      function startAmb(m) {
+        if (noiseNode) { try{noiseNode.stop();noiseNode.disconnect();}catch{} noiseNode=null; }
         const len=ctx.sampleRate*3, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
         let b0=0,b1=0,b2=0; for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=0.997*b0+w*0.029;b1=0.985*b1+w*0.032;b2=0.95*b2+w*0.048;d[i]=(b0+b1+b2+w*0.1)*0.55;}
         const src=ctx.createBufferSource(), f=ctx.createBiquadFilter(), g=ctx.createGain();
-        src.buffer=buf; src.loop=true;
-        f.type=(m==='rain'||m==='thunder')?'bandpass':'lowpass'; f.frequency.value=(m==='rain'||m==='thunder')?1050:320;
-        g.gain.value=(m==='rain'||m==='thunder')?0.2:0.08;
+        src.buffer=buf; src.loop=true; f.type=(m==='rain'||m==='thunder')?'bandpass':'lowpass'; f.frequency.value=(m==='rain'||m==='thunder')?1050:320; g.gain.value=(m==='rain'||m==='thunder')?0.2:0.08;
         src.connect(f).connect(g).connect(master); src.start(); noiseNode=src;
       }
       function playChord() {
-        if (!on || !ctx) return;
-        const prog = progressions[mode] || progressions.stars;
-        const notes = prog[step % prog.length]; step++;
-        const now = ctx.currentTime;
+        if (!on||!ctx) return; const notes=(progs[mode]||progs.stars)[step++%4], now=ctx.currentTime;
         notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-          osc.type = 'triangle'; osc.frequency.value = freq;
-          lp.type = 'lowpass'; lp.frequency.value = mode==='sun' ? 1400 : 850;
-          g.gain.setValueAtTime(0.0001, now + idx*0.04);
-          g.gain.linearRampToValueAtTime(0.06, now + idx*0.04 + 0.15);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
-          osc.connect(lp).connect(g).connect(master);
-          osc.start(now + idx*0.04); osc.stop(now + 2.7);
+          const osc=ctx.createOscillator(), lp=ctx.createBiquadFilter(), g=ctx.createGain();
+          osc.type='triangle'; osc.frequency.value=freq; lp.type='lowpass'; lp.frequency.value=mode==='sun'?1400:850;
+          g.gain.setValueAtTime(0.0001,now+idx*0.04); g.gain.linearRampToValueAtTime(0.06,now+idx*0.04+0.15); g.gain.exponentialRampToValueAtTime(0.0001,now+2.6);
+          osc.connect(lp).connect(g).connect(master); osc.start(now+idx*0.04); osc.stop(now+2.7);
         });
       }
       return {
         toggle() {
-          haptic(15); on = !on;
-          if (on) {
-            if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = 0.001; master.connect(ctx.destination); }
-            if (ctx.state === 'suspended') ctx.resume();
-            startAmbience(mode); playChord();
-            chordTimer = setInterval(playChord, mode==='sun' ? 2200 : 2800);
-            master.gain.linearRampToValueAtTime(0.6, ctx.currentTime + 0.5);
-            els.lofiBtn.textContent = '🎹 Lo-Fi ON'; els.lofiBtn.classList.add('active');
-          } else {
-            if (chordTimer) { clearInterval(chordTimer); chordTimer=null; }
-            if (master && ctx) { master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.3); setTimeout(()=>{ if(!on && noiseNode){ try{noiseNode.stop();}catch{} noiseNode=null; } }, 350); }
-            els.lofiBtn.textContent = '🎹 Lo-Fi'; els.lofiBtn.classList.remove('active');
-          }
+          haptic(15); on=!on;
+          if(on){ if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.001;master.connect(ctx.destination);} if(ctx.state==='suspended')ctx.resume(); startAmb(mode); playChord(); chordTimer=setInterval(playChord,mode==='sun'?2200:2800); master.gain.linearRampToValueAtTime(0.6,ctx.currentTime+0.5); els.lofiBtn.textContent='🎹 Lo-Fi ON'; els.lofiBtn.classList.add('active'); }
+          else { if(chordTimer){clearInterval(chordTimer);chordTimer=null;} if(master&&ctx){master.gain.linearRampToValueAtTime(0.0001,ctx.currentTime+0.3);setTimeout(()=>{if(!on&&noiseNode){try{noiseNode.stop();}catch{}noiseNode=null;}},350);} els.lofiBtn.textContent='🎹 Lo-Fi'; els.lofiBtn.classList.remove('active'); }
         },
-        setMode(m) { mode = m; if (on && ctx) startAmbience(m); }
+        setMode(m) { mode=m; if(on&&ctx) startAmb(m); }
       };
     })();
 
-    // ================= 3. LIVE INDIA & WORLD TICKER =================
+    // Live Ticker & Packing List
     async function loadLiveTicker() {
-      const cities = [
-        { n:'Chennai', lat:13.08, lon:80.27 }, { n:'Bengaluru', lat:12.97, lon:77.59 },
-        { n:'Mumbai', lat:19.07, lon:72.87 }, { n:'New Delhi', lat:28.61, lon:77.20 },
-        { n:'Ooty', lat:11.41, lon:76.69 }, { n:'Goa', lat:15.49, lon:73.82 },
-        { n:'Tokyo', lat:35.67, lon:139.65 }, { n:'London', lat:51.50, lon:-0.12 },
-        { n:'Dubai', lat:25.20, lon:55.27 }
-      ];
+      const cities=[{n:'Chennai',lat:13.08,lon:80.27},{n:'Bengaluru',lat:12.97,lon:77.59},{n:'Mumbai',lat:19.07,lon:72.87},{n:'New Delhi',lat:28.61,lon:77.20},{n:'Ooty',lat:11.41,lon:76.69},{n:'Goa',lat:15.49,lon:73.82},{n:'Tokyo',lat:35.67,lon:139.65},{n:'London',lat:51.50,lon:-0.12},{n:'Dubai',lat:25.20,lon:55.27}];
       try {
-        const lats = cities.map(c=>c.lat).join(','), lons = cities.map(c=>c.lon).join(',');
-        const res = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code`)).json();
-        const arr = Array.isArray(res) ? res : [res];
-        const html = cities.map((c, i) => {
-          const cur = arr[i]?.current;
-          return `<span class="ticker-item" data-ticker-city="${c.n}">📍 ${c.n} <span class="ticker-temp">${cur?fmtTemp(cur.temperature_2m):'--'}</span> <span style="opacity:0.75">${cur?getWeatherDesc(cur.weather_code):''}</span></span>`;
-        }).join('');
-        const track = document.getElementById('ticker-track');
-        track.innerHTML = html + html;
-        track.onclick = (e) => { const it = e.target.closest('.ticker-item'); if (it?.dataset.tickerCity) fetchWeatherByCity(it.dataset.tickerCity); };
+        const res=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${cities.map(c=>c.lat).join(',')}&longitude=${cities.map(c=>c.lon).join(',')}&current=temperature_2m,weather_code`)).json();
+        const arr=Array.isArray(res)?res:[res];
+        const html=cities.map((c,i)=>{const cur=arr[i]?.current;return `<span class="ticker-item" data-ticker-city="${c.n}">📍 ${c.n} <span class="ticker-temp">${cur?fmtTemp(cur.temperature_2m):'--'}</span> <span style="opacity:0.75">${cur?getWeatherDesc(cur.weather_code):''}</span></span>`;}).join('');
+        const track=document.getElementById('ticker-track'); track.innerHTML=html+html;
+        track.onclick=(e)=>{const it=e.target.closest('.ticker-item');if(it?.dataset.tickerCity)fetchWeatherByCity(it.dataset.tickerCity);};
       } catch {}
     }
 
-    // ================= 4. AUTO TRIP PACKING CHECKLIST =================
     async function generatePackingList() {
-      const city = document.getElementById('pack-city').value.trim(), days = parseInt(document.getElementById('pack-days').value, 10), out = document.getElementById('pack-results');
-      if (!city) return; out.textContent = 'Analyzing forecast for your trip...';
+      const city=document.getElementById('pack-city').value.trim(), days=parseInt(document.getElementById('pack-days').value,10), out=document.getElementById('pack-results');
+      if(!city)return; out.textContent='Analyzing forecast...';
       try {
-        const loc = await geocodeCity(city);
-        const w = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&forecast_days=${days}&timezone=auto`)).json();
-        const minT = Math.min(...w.daily.temperature_2m_min), maxT = Math.max(...w.daily.temperature_2m_max);
-        const maxRain = Math.max(...w.daily.precipitation_probability_max), maxUV = Math.max(...w.daily.uv_index_max);
-
-        const items = [`👕 ${days} sets of breathable outfits`, '🔋 Power bank & charging cables', '💧 Reusable water bottle', '🪪 ID proof & travel essentials'];
-        if (maxRain >= 40) items.push(`☔ Compact umbrella / Raincoat (${Math.round(maxRain)}% rain risk)`, '👟 Waterproof footwear');
-        if (minT <= 15) items.push(`🧥 Warm jacket / Hoodie (Night lows ${fmtTemp(minT)})`);
-        if (minT <= 8) items.push('🧣 Thermal innerwear & beanie');
-        if (maxUV >= 6 || maxT >= 30) items.push('🕶️ Sunglasses & SPF 50+ sunscreen', '🧢 Cap / Hat for afternoon sun');
-
-        out.innerHTML = `<div style="font-size:0.82rem;color:#fbbf24;margin-bottom:0.5rem;">${esc(loc.name)} (${days} Days) • ${fmtTemp(minT)} to ${fmtTemp(maxT)} • Peak Rain ${Math.round(maxRain)}%</div>
-          <div class="pack-list">${items.map((it,i)=>`<label class="pack-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done',this.checked)"/><span>${it}</span></label>`).join('')}</div>`;
-      } catch (err) { out.innerHTML = `<span style="color:#fb7185">${esc(err.message)}</span>`; }
+        const loc=await geocodeCity(city), w=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&forecast_days=${days}&timezone=auto`)).json();
+        const minT=Math.min(...w.daily.temperature_2m_min), maxT=Math.max(...w.daily.temperature_2m_max), maxRain=Math.max(...w.daily.precipitation_probability_max), maxUV=Math.max(...w.daily.uv_index_max);
+        const items=[`👕 ${days} sets of breathable outfits`,'🔋 Power bank & cables','💧 Reusable water bottle','🪪 ID proof & essentials'];
+        if(maxRain>=40) items.push(`☔ Umbrella / Raincoat (${Math.round(maxRain)}% rain risk)`,'👟 Waterproof footwear');
+        if(minT<=15) items.push(`🧥 Warm jacket (Night lows ${fmtTemp(minT)})`);
+        if(minT<=8) items.push('🧣 Thermal innerwear');
+        if(maxUV>=6||maxT>=30) items.push('🕶️ Sunglasses & SPF 50+ sunscreen','🧢 Cap / Hat');
+        out.innerHTML=`<div style="font-size:0.82rem;color:#fbbf24;margin-bottom:0.5rem;">${esc(loc.name)} (${days} Days) • ${fmtTemp(minT)} to ${fmtTemp(maxT)}</div><div class="pack-list">${items.map(it=>`<label class="pack-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done',this.checked)"/><span>${it}</span></label>`).join('')}</div>`;
+      } catch(err){ out.innerHTML=`<span style="color:#fb7185">${esc(err.message)}</span>`; }
     }
 
-    // Voice Search & Spoken Briefing
+    // Voice, ISS, Quakes, Moon, SVG, Canvas
     function startVoiceSearch() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { els.error.textContent = 'Voice search requires Chrome, Edge, or Safari.'; els.error.classList.add('visible'); return; }
-      haptic(20); const rec = new SR(); rec.lang = 'en-IN'; rec.interimResults = false; els.micBtn.classList.add('listening');
-      rec.onresult = (e) => { const s = e.results[0][0].transcript.replace(/weather|in|at|forecast|please/gi,'').trim(); if(s){ els.input.value=s; fetchWeatherByCity(s,true); } };
-      rec.onend = rec.onerror = () => els.micBtn.classList.remove('listening'); rec.start();
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){els.error.textContent='Voice search requires Chrome/Edge/Safari.';els.error.classList.add('visible');return;}
+      haptic(20); const rec=new SR(); rec.lang='en-IN'; rec.interimResults=false; els.micBtn.classList.add('listening');
+      rec.onresult=(e)=>{const s=e.results[0][0].transcript.replace(/weather|in|at|forecast|please/gi,'').trim();if(s){els.input.value=s;fetchWeatherByCity(s,true);}};
+      rec.onend=rec.onerror=()=>els.micBtn.classList.remove('listening'); rec.start();
     }
     function speakWeatherBriefing() {
-      if (!state.weather || !('speechSynthesis' in window)) return;
-      haptic(15); window.speechSynthesis.cancel();
-      const { current, daily } = state.weather, { name } = state.location;
+      if(!state.weather||!('speechSynthesis' in window))return; haptic(15); window.speechSynthesis.cancel();
+      const {current,daily}=state.weather,{name}=state.location;
       window.speechSynthesis.speak(new SpeechSynthesisUtterance(`Currently in ${name}, it is ${convertTemp(current.temperature_2m)} degrees ${state.isCelsius?'Celsius':'Fahrenheit'} with ${getWeatherDesc(current.weather_code)}. Humidity is ${Math.round(current.relative_humidity_2m)} percent and peak rain chance is ${Math.round(daily.precipitation_probability_max?.[0]??0)} percent.`));
     }
-
-    // ISS & USGS Quakes
     async function fetchISS() {
       try {
-        const d = await (await fetch('https://api.wheretheiss.at/v1/satellites/25544')).json(); state.iss = d;
-        const box = document.getElementById('iss-stats-box');
-        if (box) { const dist = haversineKm(state.location.latitude, state.location.longitude, d.latitude, d.longitude); box.innerHTML = `<div class="iss-box"><small>Distance From ${esc(state.location.name)}</small><strong>${dist.toLocaleString()} km</strong></div><div class="iss-box"><small>Orbital Speed</small><strong>${Math.round(d.velocity).toLocaleString()} km/h</strong></div><div class="iss-box"><small>Altitude</small><strong>${Math.round(d.altitude)} km</strong></div><div class="iss-box"><small>ISS Coords</small><strong>${d.latitude.toFixed(1)}°, ${d.longitude.toFixed(1)}°</strong></div>`; }
+        const d=await(await fetch('https://api.wheretheiss.at/v1/satellites/25544')).json(); state.iss=d;
+        const box=document.getElementById('iss-stats-box');
+        if(box){ const dist=haversineKm(state.location.latitude,state.location.longitude,d.latitude,d.longitude); box.innerHTML=`<div class="iss-box"><small>Distance From ${esc(state.location.name)}</small><strong>${dist.toLocaleString()} km</strong></div><div class="iss-box"><small>Speed</small><strong>${Math.round(d.velocity).toLocaleString()} km/h</strong></div><div class="iss-box"><small>Altitude</small><strong>${Math.round(d.altitude)} km</strong></div><div class="iss-box"><small>ISS Coords</small><strong>${d.latitude.toFixed(1)}°, ${d.longitude.toFixed(1)}°</strong></div>`; }
       } catch {}
     }
     async function fetchNearbyQuakes(lat, lon) {
-      const box = document.getElementById('quake-list-box');
+      const box=document.getElementById('quake-list-box');
       try {
-        const start = new Date(Date.now()-7*86400000).toISOString().slice(0,10);
-        const data = await (await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${lat}&longitude=${lon}&maxradiuskm=1500&starttime=${start}&limit=5&orderby=time`)).json();
-        state.quakes = data.features || []; if (!box) return;
-        if (!state.quakes.length) { box.innerHTML = `<div style="font-size:0.82rem;color:#4ade80;padding:0.4rem 0;">✅ No significant earthquakes within 1,500 km (last 7 days).</div>`; return; }
-        box.innerHTML = `<div class="quake-list">${state.quakes.map(q=>{const m=(q.properties.mag??0).toFixed(1);return `<div class="quake-item"><span class="quake-mag ${m<4.5?'mild':''}">M ${m}</span><div style="flex:1;min-width:0;"><div style="font-size:0.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(q.properties.place)}</div><div style="font-size:0.71rem;color:var(--text-secondary)">${timeAgo(q.properties.time)}</div></div></div>`;}).join('')}</div>`;
-        if (state.radarMap) state.quakes.forEach(q=>{ const [qLon,qLat]=q.geometry.coordinates; L.circleMarker([qLat,qLon],{radius:6,color:'#fb7185',weight:2,fillColor:'#e11d48',fillOpacity:0.75}).addTo(state.radarMap).bindPopup(`<strong>M ${(q.properties.mag??0).toFixed(1)}</strong><br/>${esc(q.properties.place)}`); });
-      } catch { if (box) box.innerHTML = `<div style="font-size:0.8rem;color:var(--text-secondary)">USGS seismic feed unavailable.</div>`; }
+        const start=new Date(Date.now()-7*86400000).toISOString().slice(0,10);
+        const data=await(await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${lat}&longitude=${lon}&maxradiuskm=1500&starttime=${start}&limit=5&orderby=time`)).json();
+        state.quakes=data.features||[]; if(!box)return;
+        if(!state.quakes.length){box.innerHTML=`<div style="font-size:0.82rem;color:#4ade80;padding:0.4rem 0;">✅ No significant earthquakes within 1,500 km (7d).</div>`;return;}
+        box.innerHTML=`<div class="quake-list">${state.quakes.map(q=>{const m=(q.properties.mag??0).toFixed(1);return `<div class="quake-item"><span class="quake-mag ${m<4.5?'mild':''}">M ${m}</span><div style="flex:1;min-width:0;"><div style="font-size:0.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(q.properties.place)}</div><div style="font-size:0.71rem;color:var(--text-secondary)">${timeAgo(q.properties.time)}</div></div></div>`;}).join('')}</div>`;
+        if(state.radarMap) state.quakes.forEach(q=>{const [qLon,qLat]=q.geometry.coordinates;L.circleMarker([qLat,qLon],{radius:6,color:'#fb7185',weight:2,fillColor:'#e11d48',fillOpacity:0.75}).addTo(state.radarMap).bindPopup(`<strong>M ${(q.properties.mag??0).toFixed(1)}</strong><br/>${esc(q.properties.place)}`);});
+      } catch { if(box)box.innerHTML=`<div style="font-size:0.8rem;color:var(--text-secondary)">USGS feed unavailable.</div>`; }
     }
 
-    // Moon & Animated SVGs
     function getMoonPhaseInfo(date = new Date()) {
-      const syn=29.53058867, ref=Date.UTC(2000,0,6,18,14,0), phase=((((date.getTime()-ref)/86400000)%syn+syn)%syn)/syn, illum=Math.round(((1-Math.cos(phase*2*Math.PI))/2)*100);
-      const name = phase<0.03||phase>0.97?'New Moon':phase<0.22?'Waxing Crescent':phase<0.28?'First Quarter':phase<0.47?'Waxing Gibbous':phase<0.53?'Full Moon':phase<0.72?'Waning Gibbous':phase<0.78?'Last Quarter':'Waning Crescent';
+      const syn=29.53058867,ref=Date.UTC(2000,0,6,18,14,0),phase=((((date.getTime()-ref)/86400000)%syn+syn)%syn)/syn,illum=Math.round(((1-Math.cos(phase*2*Math.PI))/2)*100);
+      const name=phase<0.03||phase>0.97?'New Moon':phase<0.22?'Waxing Crescent':phase<0.28?'First Quarter':phase<0.47?'Waxing Gibbous':phase<0.53?'Full Moon':phase<0.72?'Waning Gibbous':phase<0.78?'Last Quarter':'Waning Crescent';
       const r=26,cx=32,cy=32,wax=phase<=0.5,k=Math.cos(phase*2*Math.PI),rx=Math.abs(k)*r;
-      const lit = illum===0?'':illum===100?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fef08a"/>`:`<path d="M ${cx} ${cy-r} A ${r} ${r} 0 0 ${wax?1:0} ${cx} ${cy+r} A ${rx} ${r} 0 0 ${wax?(k<0?1:0):(k>0?1:0)} ${cx} ${cy-r} Z" fill="#fef08a"/>`;
+      const lit=illum===0?'':illum===100?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fef08a"/>`:`<path d="M ${cx} ${cy-r} A ${r} ${r} 0 0 ${wax?1:0} ${cx} ${cy+r} A ${rx} ${r} 0 0 ${wax?(k<0?1:0):(k>0?1:0)} ${cx} ${cy-r} Z" fill="#fef08a"/>`;
       return { name, illum, svg:`<svg class="moon-svg" viewBox="0 0 64 64"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#1e293b" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>${lit}</svg>` };
     }
     function getAnimatedSVG(code, isDay=1) {
@@ -655,7 +706,6 @@
       return `<svg viewBox="0 0 64 64">${defs}<path class="svg-cloud-float" d="M16 40h30a9.5 9.5 0 0 0 1.2-18.9A13 13 0 0 0 22 18a10 10 0 0 0-6 22z" fill="url(#drkG)"/><line class="svg-rain-1" x1="22" y1="44" x2="19" y2="53" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/><line class="svg-rain-2" x1="33" y1="44" x2="30" y2="53" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/><line class="svg-rain-3" x1="44" y1="44" x2="41" y2="53" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/></svg>`;
     }
 
-    // Canvas Engine
     const canvasEngine = (() => {
       const c=document.getElementById('weather-canvas'), ctx=c.getContext('2d');
       let W=0,H=0,mode='stars',pts=[],flash=0,star=null;
@@ -688,7 +738,7 @@
       state.currentMode=mode; canvasEngine.setMode(mode); lofiStudio.setMode(mode);
     }
 
-    // CARTO + RainViewer Radar Map
+    // CARTO Map & 3D Globe
     const getCartoUrl = (s) => s==='dark' ? `https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?key=${CARTO_API_KEY}` : `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${CARTO_API_KEY}`;
     function applyMapBaseLayer(style) {
       if (!state.radarMap) return; state.mapStyle = style;
@@ -724,7 +774,6 @@
       } catch { if (tl) tl.textContent='Radar offline'; }
     }
 
-    // 3D Globe + Live ISS Dot
     async function initGlobe(lat, lon, cityName) {
       if (state.globeRaf) cancelAnimationFrame(state.globeRaf);
       const canvas = document.getElementById('globe-canvas'); if (!canvas || typeof d3==='undefined') return;
@@ -789,7 +838,7 @@
       bindDragAndDrop();
     }
 
-    // Warming Stripes & Data Fetch (Includes Soil Moisture + ET0 for Garden Card!)
+    // Warming Stripes & Data Fetch
     async function loadWarmingStripes(lat, lon) {
       const box = document.getElementById('warming-stripes-box'); if (!box) return;
       try {
@@ -896,12 +945,12 @@
       const curUV=hourly.uv_index?.[hIdx]??daily.uv_index_max?.[0], curDew=hourly.dew_point_2m?.[hIdx], curVis=hourly.visibility?.[hIdx], curPrecip=hourly.precipitation_probability?.[hIdx]??0;
       const aqiCur=state.aqi?.current||{}, aqiInfo=getAQIInfo(aqiCur.us_aqi??aqiCur.european_aqi), solar=computeSolarStats(hourly,hIdx,state.solarKW);
 
-      // Smart Garden & Soil Care Calculations
-      const soilM = hourly.soil_moisture_0_to_1cm?.[hIdx] ?? 0.22;
-      const soilPct = Math.round(soilM * 100);
-      const et0 = daily.et0_fao_evapotranspiration?.[0] ?? 4.0;
-      const todayRainProb = daily.precipitation_probability_max?.[0] ?? 0;
-      const waterAdvice = todayRainProb >= 60 ? '🌧️ Skip Watering (Rain Expected)' : soilPct < 20 || et0 > 5 ? '💧 Water Plants Today' : '✅ Soil Moist — Light Mist Only';
+      const drone = computeDroneIndex(current, curVis, curPrecip);
+      const outfitTags = computeOutfit(current.temperature_2m, curPrecip, curUV ?? 0);
+
+      const soilM = hourly.soil_moisture_0_to_1cm?.[hIdx] ?? 0.22, soilPct = Math.round(soilM*100);
+      const et0 = daily.et0_fao_evapotranspiration?.[0] ?? 4.0, todayRainProb = daily.precipitation_probability_max?.[0] ?? 0;
+      const waterAdvice = todayRainProb>=60?'🌧️ Skip Watering (Rain)':soilPct<20||et0>5?'💧 Water Plants Today':'✅ Soil Moist';
 
       let marineHtml = '';
       if (state.marine?.wave_height != null) {
@@ -927,6 +976,25 @@
         <section class="bento-card tilt-card span-hero" data-card-id="hero">${editCtrl()}<div class="hero-top"><div><div class="hero-city">${esc(name)}${country?`, ${esc(country)}`:''}</div><div class="hero-clock" id="live-clock"></div></div><button type="button" class="pin-toggle-btn ${pinned?'pinned':''}" id="pin-current-btn">${pinned?'★ Pinned':'☆ Pin'}</button></div><div class="hero-main"><div><div class="hero-temp" id="hero-temp-val">${convertTemp(current.temperature_2m)}°<span style="font-size:1.5rem;color:var(--text-secondary)">${u}</span></div><div class="hero-condition" id="hero-cond-val">${getWeatherDesc(current.weather_code)}</div>${yoyHtml}</div><div class="hero-svg-wrap" id="hero-svg-box">${getAnimatedSVG(current.weather_code,isDay)}</div></div><div class="hero-pills"><div class="stat-pill"><span>Feels</span><b id="hero-feels">${fmtTemp(current.apparent_temperature)}</b></div><div class="stat-pill"><span>H/L</span>${fmtTemp(daily.temperature_2m_max[0])}/${fmtTemp(daily.temperature_2m_min[0])}</div><div class="stat-pill"><span>Humidity</span><b id="hero-hum">${fmtPct(current.relative_humidity_2m)}</b></div><div class="stat-pill"><span>Rain</span><b id="hero-rain">${fmtPct(curPrecip)}</b></div></div></section>
         <section class="bento-card tilt-card span-chart" data-card-id="chart">${editCtrl()}<div class="card-label"><span>${t('chartTitle')}</span><div class="chart-legend"><span><i class="legend-dot" style="background:#f59e0b"></i>°${u}</span><span><i class="legend-dot" style="background:#38bdf8"></i>Rain%</span></div></div><div class="chart-container"><canvas id="temp-chart"></canvas></div></section>
         ${marineHtml}
+
+        <!-- NEW: DRONE FLYING INDEX + GLOBAL WEATHER TWIN & OUTFIT -->
+        <section class="bento-card tilt-card span-half" data-card-id="drone">${editCtrl()}
+          <div class="card-label"><span>${t('droneTitle')}</span><span style="color:${drone.color};font-weight:700;">${drone.status}</span></div>
+          <div class="drone-grid">
+            <div class="drone-box"><small>Surface Wind / Gusts</small><strong>${drone.wind} / ${drone.gusts} km/h</strong></div>
+            <div class="drone-box"><small>Visibility</small><strong>${drone.visKm} km</strong></div>
+            <div class="drone-box"><small>Rain Risk</small><strong>${Math.round(curPrecip)}%</strong></div>
+            <div class="drone-box"><small>Safe Ceiling</small><strong style="color:${drone.color};">${drone.alt}</strong></div>
+          </div>
+        </section>
+
+        <section class="bento-card tilt-card span-half" data-card-id="twin">${editCtrl()}
+          <div class="card-label"><span>${t('twinTitle')}</span><span>UV: ${getUVLabel(curUV)}</span></div>
+          <div class="twin-banner" id="twin-box"><span style="font-size:0.8rem;color:var(--text-secondary);">Finding your global weather twin...</span></div>
+          <div class="outfit-tags">${outfitTags.map(tg=>`<span class="outfit-pill">${tg}</span>`).join('')}</div>
+          <div class="spf-bar"><span id="spf-label">🧴 Sunscreen Reapply Timer</span><button type="button" class="spf-btn" id="spf-btn">${state.spfTimerId?'⏹ Stop':'▶ Start 2h Timer'}</button></div>
+        </section>
+
         <section class="bento-card span-hourly" data-card-id="hourly">${editCtrl()}<div class="card-label"><span>${t('hourlyTitle')}</span><span>Tap any hour</span></div><div class="hourly-track" id="hourly-track">${hourlyHTML}</div><div class="detail-drawer" id="hourly-drawer"></div></section>
         <section class="bento-card span-radar" data-card-id="radar">${editCtrl()}<div class="card-label"><span>${t('radarTitle')}</span><div class="map-style-tabs" id="map-style-tabs"><button type="button" class="style-tab ${state.mapStyle==='voyager'?'active':''}" data-style="voyager">🗺️ Voyager</button><button type="button" class="style-tab ${state.mapStyle==='dark'?'active':''}" data-style="dark">🌑 Dark</button><button type="button" class="style-tab" data-focus="india">🇮🇳 India</button><button type="button" class="style-tab" data-focus="city">🎯 City</button></div></div><div id="radar-map"></div><div class="radar-controls"><button type="button" class="radar-play-btn" id="radar-play-btn">▶ Play</button><input type="range" class="radar-slider" id="radar-slider" min="0" max="5" value="5" /><span class="radar-time-label" id="radar-time-label">Loading...</span></div></section>
         <section class="bento-card tilt-card span-globe" data-card-id="globe">${editCtrl()}<div class="card-label"><span>${t('globeTitle')}</span><span>Drag to Spin</span></div><div class="globe-stage"><canvas id="globe-canvas"></canvas><div class="globe-meta"><span>Lat: <strong>${latitude.toFixed(2)}°</strong></span><span>Lon: <strong>${longitude.toFixed(2)}°</strong></span><span>🛰️ ISS: <strong>Live</strong></span></div></div></section>
@@ -946,10 +1014,12 @@
       applySavedLayout(); bindDragAndDrop();
       const tmSlider=document.getElementById('tm-slider'); tmSlider.oninput=(e)=>applyTimeMachineOffset(parseInt(e.target.value,10));
       document.getElementById('tm-reset-btn').onclick=()=>{tmSlider.value=0;applyTimeMachineOffset(0);};
+      document.getElementById('spf-btn').onclick=toggleSPFTimer;
       document.getElementById('solar-kw-tabs').onclick=(e)=>{const b=e.target.closest('.style-tab[data-kw]');if(!b)return;state.solarKW=parseInt(b.dataset.kw,10);document.querySelectorAll('#solar-kw-tabs .style-tab').forEach(x=>x.classList.toggle('active',x===b));const s=computeSolarStats(hourly,hIdx,state.solarKW);document.getElementById('solar-daily-val').textContent=`${s.dailyKwh} kWh`;document.getElementById('solar-live-val').textContent=`${s.liveKw} kW`;};
       document.getElementById('pin-current-btn').onclick=togglePinCurrent;
       renderTempChart(hIdx); renderPollutantChart(aqiCur); attachDrawers();
       initRadarMap(latitude, longitude, name); initGlobe(latitude, longitude, name);
+      findWeatherTwin(current.temperature_2m, current.weather_code, name);
       loadWarmingStripes(latitude, longitude); fetchISS();
       if (state.issTimer) clearInterval(state.issTimer); state.issTimer = setInterval(fetchISS, 15000);
       fetchNearbyQuakes(latitude, longitude); bindTiltCards();
@@ -1018,7 +1088,7 @@
     const closeModal=(id)=>document.getElementById(id)?.classList.add('hidden');
     function dismissSplash(){ if(state.splashDismissed)return; state.splashDismissed=true; els.splash.classList.add('fade-out'); els.appShell.classList.add('visible'); }
 
-    // Events
+    // Event Listeners
     document.getElementById('splash-svg').innerHTML = getAnimatedSVG(1,1);
     els.micBtn.onclick = startVoiceSearch;
     els.speakBtn.onclick = speakWeatherBriefing;
